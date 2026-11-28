@@ -11,7 +11,7 @@ try{
   await page.getByRole('heading',{level:1,name:'Get a little closer to Korea. One quiz at a time.'}).waitFor();
   assert.equal(await page.getByRole('heading',{level:1}).count(),1);
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,`overflow ${width}`);
-  assert.equal(await page.getByRole('banner').innerText(),'R·MN·E');
+  assert.equal(await page.getByRole('banner').innerText(),'R·MN·E\nLittle Fun to Korea');
   assert.equal(await page.getByRole('link',{name:'Start quiz',exact:true}).getAttribute('href'),'/start');
   assert.equal(await page.getByRole('link',{name:'Start quiz',exact:true}).evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(49, 85, 231)');
   assert.equal(await page.getByRole('heading',{level:1}).evaluate(el=>getComputedStyle(el).fontFamily.includes('Roboto')),true);
@@ -26,7 +26,7 @@ try{
   if([390,1440].includes(width))await page.screenshot({path:`test-results/rmne-${width}.png`,fullPage:true});
   if(width===1440){const title=await page.getByRole('heading',{level:1}).boundingBox();assert.ok(Math.abs(title.y-342)<2,'Desktop reference title y=342');}
   await page.getByRole('link',{name:'Start quiz',exact:true}).click();await page.waitForURL('**/start');
-  assert.equal(await page.getByRole('banner').innerText(),'R·MN·E');
+  assert.equal(await page.getByRole('banner').innerText(),'R·MN·E\nLittle Fun to Korea');
   await page.getByRole('heading',{name:/Find your starting point/}).waitFor();
   await page.getByRole('link',{name:'Home',exact:true}).click();await page.waitForURL(base+'/');
   await page.getByRole('heading',{name:'How well do you know Korea?'}).waitFor();

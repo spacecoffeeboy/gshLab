@@ -62,3 +62,7 @@ The user requested removing green/red functional colors while retaining primary 
 Default controls/options, secondary buttons, timer container, section dividers and footer no longer carry decorative borders. Neutral surfaces, spacing and typographic hierarchy provide grouping. Report statistics and review items use inset padding and subtle backgrounds, not outlines or drop shadows. Selection retains a 2px indigo inset ring; keyboard focus retains its outline. Required text-input boundaries and data-bearing progress meters remain functional. Supplied bird line art is not altered.
 
 The two wordmark dot paths are restored to #ED765E only. Functional status colors remain neutral. content-design.md §§7.1–7.2 and brand.md v0.6 supersede the earlier logo-color reduction.
+
+## BI lockup update (v0.7)
+
+Shared header follows the user's new screenshot: round indigo R on the left; R·MN·E above Little Fun to Korea on the right. Both text lines share a left edge, and the whole text stack is vertically centered against the symbol. Preserve exact tagline wording and capitalization; mark it as English brand copy even in Korean UI. The large hero wordmark and its coral dots remain unchanged. Existing home href and accessible home label remain. Header overall heights stay 104/88px so the candidate composition does not shift.
