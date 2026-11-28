@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { QuizSessionProvider } from "@/components/quiz-session";
+import { SiteHeader } from "@/components/site-header";
 export const metadata: Metadata = {
   title: "Almeng-E — A little more Korea",
   description:
@@ -13,17 +14,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <a className="skip-link" href="#main-content">
           Skip to content
         </a>
-        <header className="masthead">
-          <a href="/" className="brand" aria-label="Almeng-E home">
-            <span className="brand-mark" aria-hidden="true">
-              <img src="/brand/almengi-al.svg" width="40" height="40" alt="" />
-            </span>
-            <span className="brand-copy">
-              <span className="brand-wordmark">Almeng-E</span>
-              <span className="brand-tagline">A little more Korea</span>
-            </span>
-          </a>
-        </header>
+        <SiteHeader />
         <QuizSessionProvider>{children}</QuizSessionProvider>
         <footer>
           <span>Curiosity looks good on you.</span>

@@ -1,10 +1,10 @@
 # Landing comparison
 
 - A: `/` — existing landing, unchanged.
-- B: `/landing-b` — initial copy of A, ready for a new design reference.
+- B: `/landing-b` — R·MN·E handoff implementation, independent from A.
 - Both START QUIZ buttons use `/start`; quiz/session/report behavior is shared.
 
-B's markup, CSS and visual components live in `app/landing-b/`. Make B experiments there so A remains intact. The current mascot asset and global header/footer are shared. Do not overwrite the shared image file or shared layout for B-only changes; create B-specific assets or components instead.
+B's markup, CSS and visual components live in `app/landing-b/`. Make B experiments there so A remains intact. B uses its own SVG assets under public/brand/rmne. The shared header selects B’s identity only on /landing-b; the footer remains on other routes. Do not overwrite the shared image file or shared layout for B-only changes; create B-specific assets or components instead.
 
 B is public by direct URL but has noindex/nofollow metadata. No automatic traffic split or analytics is enabled. Open the URLs in separate tabs to compare.
 

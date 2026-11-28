@@ -1,19 +1,58 @@
-.landing {
-  --landing-canvas: #e3e6ea;
-  --landing-text-primary: #343b45;
-  --landing-text-secondary: #505a67;
-  --landing-accent: #3659c9;
-  --landing-action: #343b45;
-  --landing-action-hover: #414b59;
-  --landing-on-action: #ffffff;
-  --landing-divider: #cbd0d7;
+@import '@fontsource/roboto/latin-400.css';
+@import '@fontsource/roboto/latin-700.css';
+@import '@fontsource/noto-sans-kr/400.css';
+@import '@fontsource/noto-sans-kr/700.css';
+
+/* Candidate-only palette. Confirmed brand tokens precede exported JSX. */
+.candidate {
+  --primary: #3155e7;
+  --ink: #17181c;
+  --muted: #575d6b;
   max-width: none;
-  padding-inline: max(20px, calc((100% - 1112px) / 2));
-  background: var(--landing-canvas);
-  color: var(--landing-text-primary);
+  padding: 0;
+  background: #fff;
+  color: var(--ink);
+  font-family: 'Roboto', 'Noto Sans KR', sans-serif;
 }
-.landing :is(a, button):focus-visible {
-  outline: 3px solid var(--landing-accent);
-  outline-offset: 5px;
+.hero { padding-top: 22px; overflow: clip; }
+.lockup { display: flex; align-items: flex-start; gap: 2.5157%; width: min(954px, calc(100% - 96px)); aspect-ratio: 954 / 193; margin: 0 auto; }
+.wordmark { flex: 0 0 83.8574%; padding: .416% 1.006% .922% 1.09%; }
+.wordmark img { display: block; width: 100%; height: auto; }
+.seed { flex: 0 0 13.6268%; padding: .757%; margin-top: 2.83%; }
+.seed img { display: block; width: 100%; height: auto; }
+.message { max-width: 840px; margin: 23px auto 0; padding: 0; text-align: center; font: 700 44px/52px 'Roboto', 'Noto Sans KR', sans-serif; letter-spacing: -.44px; }
+.message span { display: block; }
+.action { margin-top: 32px; text-align: center; position: relative; z-index: 1; }
+.start { display: inline-flex; align-items: center; justify-content: center; gap: 16px; min-width: 208px; min-height: 60px; padding: 16px 28px; border-radius: 30px; background: var(--primary); color: #fff; font-size: 18px; font-weight: 700; line-height: 28px; text-decoration: none; }
+.start:hover { background: #2848cb; }
+.start:active { background: #213ca8; }
+.start:focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; box-shadow: 0 0 0 2px #fff; }
+.start img { flex-shrink: 0; }
+.details { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; column-gap: 12px; row-gap: 4px; margin: 18px 16px 0; color: var(--muted); font-size: 14px; line-height: 24px; }
+.details > span:not([aria-hidden]) { white-space: nowrap; }
+.illustration { position: relative; width: min(100%, 1440px); aspect-ratio: 1440 / 360; margin: -40px auto 0; }
+.illustration img { position: absolute; display: block; height: auto; }
+.stones { left: 6.68%; top: 78.05%; width: 85.54%; }
+.ripples { left: 3.72%; top: 83.84%; width: 92.6%; }
+.gari { left: 22.431%; top: 16.944%; width: 14.423%; }
+.roro { left: 63.542%; top: 18.056%; width: 11.879%; }
+/* The candidate is a single hero; preserve footer on every other route. */
+:global(body):has(.candidate) > :global(footer) { display: none; }
+@media (max-width: 767px) {
+  .hero { padding-top: 24px; }
+  .lockup { width: calc(100% - 40px); }
+  .message { margin-top: 28px; padding-inline: 20px; font-size: 30px; line-height: 38px; letter-spacing: -.3px; }
+  .action { margin-top: 28px; }
+  .illustration { width: 100%; aspect-ratio: 390 / 220; margin-top: 24px; }
+  .gari { left: 17%; top: 7%; width: 26%; }
+  .roro { left: 60%; top: 9%; width: 22%; }
+  .stones { top: 62%; left: 1%; width: 98%; }
+  .ripples { top: 68%; left: 0; width: 100%; }
 }
-.landing ::selection { background: #cbd6fa; color: #343b45; }
+@media (max-width: 359px) {
+  .lockup { width: calc(100% - 32px); }
+  .message { padding-inline: 16px; }
+}
+@media (min-width: 768px) and (max-width: 1199px) {
+  .illustration { margin-top: 0; }
+}
