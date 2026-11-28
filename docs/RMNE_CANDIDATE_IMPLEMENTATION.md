@@ -38,3 +38,13 @@ All illustrations are discrete supplied SVG assets. Wordmark/seed/scene are deco
 - Existing tests/browser/rolling-hero.mjs: original landing A retained.
 
 Screenshots: ignored test-results/rmne-390.png and rmne-1440.png, plus zoom capture. Preview/PR status must be reported from actual tool responses, not guessed URLs.
+
+## Final verification and publication status
+
+- Production build and unit suite passed.
+- Candidate browser checks passed at all five widths, including desktop coordinate verification, 200% reflow and route/CTA checks.
+- Original landing regression passed.
+- Existing full quiz/browser suite passed at six widths. Its inline-explanation layout assertion now reads both rectangles in the same frame, instead of comparing coordinates from before and after browser auto-scroll. No quiz behavior was altered.
+- Review branch: codex/rmne-candidate-hero. Branch push succeeded; main was not merged or pushed.
+- Draft PR creation was attempted but GitHub GraphQL returned Forbidden. Prepared PR text is stored in RMNE_PR_DESCRIPTION.md. A PR was not created.
+- The environment has SSH only, no configured HTTP Preview URL and no preview-forwarding tool. GitHub API access also prevents retrieval of the Vercel Preview deployment status. Do not present the existing production URL as this branch preview, or guess a deployment URL.

@@ -37,10 +37,9 @@ async function complete(page,label,total,width,language='en'){
   await page.getByRole('button',{name:new RegExp('^'+option.id+' ')}).click();
   assert.equal(await page.locator('.success-tick').count(),1);
   if(i===0){
-   const question=await page.locator('.test-question').boundingBox();
    await page.getByRole('button',{name:'View explanation',exact:true}).click();
    await page.locator('#question-explanation').waitFor();assert.equal(page.url(),base+'/test');
-   assert.ok((await page.locator('#question-explanation').boundingBox()).y>=question.y+question.height);
+   assert.ok(await page.evaluate(()=>document.querySelector('#question-explanation').getBoundingClientRect().top>=document.querySelector('.test-question').getBoundingClientRect().bottom),'Explanation appears below the question in the same layout frame');
    await fits(page,`question ${width}`);
    if([390,1440].includes(width))await capture(page,`level-question-${width}-${language}`);
   }
