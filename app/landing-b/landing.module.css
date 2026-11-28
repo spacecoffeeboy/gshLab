@@ -29,7 +29,7 @@
 .illustration img { position: absolute; display: block; height: auto; }
 .stones { left: 6.68%; top: 78.05%; width: 85.54%; }
 .ripples { left: 3.72%; top: 83.84%; width: 92.6%; }
-.gari { left: 22.431%; top: 16.944%; width: 14.423%; }
+.gari { left: 22.431%; top: 18%; width: 14.423%; }
 .roro { left: 63.542%; top: 18.056%; width: 11.879%; }
 /* The candidate is a single hero; preserve footer on every other route. */
 :global(body):has(.candidate) > :global(footer) { display: none; }
@@ -39,7 +39,7 @@
   .message { margin-top: 28px; padding-inline: 20px; font-size: 30px; line-height: 38px; letter-spacing: -.3px; }
   .action { margin-top: 28px; }
   .illustration { width: 100%; aspect-ratio: 390 / 220; margin-top: 24px; }
-  .gari { left: 17%; top: 7%; width: 26%; }
+  .gari { left: 17%; top: 11.5%; width: 26%; }
   .roro { left: 60%; top: 9%; width: 22%; }
   .stones { top: 62%; left: 1%; width: 98%; }
   .ripples { top: 68%; left: 0; width: 100%; }

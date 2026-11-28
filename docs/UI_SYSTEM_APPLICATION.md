@@ -66,3 +66,7 @@ The two wordmark dot paths are restored to #ED765E only. Functional status color
 ## BI lockup update (v0.7)
 
 Shared header follows the user's new screenshot: round indigo R on the left; R·MN·E above Little Fun to Korea on the right. Both text lines share a left edge, and the whole text stack is vertically centered against the symbol. Preserve exact tagline wording and capitalization; mark it as English brand copy even in Korean UI. The large hero wordmark and its coral dots remain unchanged. Existing home href and accessible home label remain. Header overall heights stay 104/88px so the candidate composition does not shift.
+
+## Stepping stones and Gari contact (v0.8)
+
+The user requested neutral stones and correcting Gari’s footing. Reuse existing system grey #7C8494 for the supplied stone fills; no new color or stroke. Lower Gari to top 18% in the desktop scene and 11.5% in the mobile scene, keeping its scale and path geometry. This supersedes the earlier indigo-stone choice. Check both feet against the left stepping stone at desktop and narrow mobile widths.
