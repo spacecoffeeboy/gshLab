@@ -7,6 +7,7 @@ import {uiCopy,levelText,modeText,categoryText,positionText,submittedText} from 
 import {useQuizSession} from './quiz-session';
 import {Icon} from './icon';
 import {SuccessTick} from './success-tick';
+import {MascotPose} from './mascot-pose';
 export function LevelTest(){const {run}=useQuizSession();return <LevelTestRun key={run?.id??'no-run'}/>;}
 function LevelTestRun(){
  const {run,report,language,answer,submitTimed,finish,clear}=useQuizSession();
@@ -58,7 +59,7 @@ function LevelTestRun(){
    <p className="test-hint" role="status">{timed?(draft?t.selectedHint:t.draftHint):choice?(choice===q.correctOptionId?`${t.correct}.`:lang==='ko'?`정답은 ${correct.id} · ${correct.text}예요.`:`${t.incorrect}. The answer is ${correct.id} · ${correct.text}.`):t.pickHint}</p>
   </section>
   <div className="test-navigation">{!timed&&<button className="secondary" disabled={!choice} aria-expanded={expanded} aria-controls="question-explanation" onClick={()=>setExpanded(value=>!value)}>{expanded?t.hideExplanation:t.viewExplanation} <span aria-hidden="true">{expanded?'−':'+'}</span></button>}<button className="primary" disabled={!selected} onClick={next}>{timed?(last?t.submitFinish:t.submitNext):(last?t.finish:t.next)} <Icon name="arrow"/></button></div>
-  {!timed&&<section id="question-explanation" className="inline-explanation" hidden={!expanded}><p className="eyebrow">{t.explanationEyebrow}</p><h2>{t.explanationTitle}</h2><p lang={lang}>{q.explanation}</p></section>}
+  {!timed&&<section id="question-explanation" className="inline-explanation" hidden={!expanded}><p className="eyebrow">{t.explanationEyebrow}</p><div className="explanation-heading"><h2>{t.explanationTitle}</h2>{expanded&&<MascotPose pose="gari-wave"/>}</div><p lang={lang}>{q.explanation}</p></section>}
   <p className="test-visit-note">{timed?t.timerNote:t.noTimer} {t.refresh}</p>
  </main>;
 }

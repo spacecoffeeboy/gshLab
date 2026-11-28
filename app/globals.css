@@ -1443,3 +1443,13 @@ footer { font-size:14px; line-height:20px; padding-block:24px; }
 .selection-label { color:var(--brand); font-size:14px; line-height:20px; font-weight:500; }
 [lang=ko] :is(h1,h2,h3) { letter-spacing:0; }
 .clock-low { text-decoration:underline; text-underline-offset:4px; }
+
+/* Companions appear only after reading/answering, never inside the question task. */
+.explanation-heading { display:flex; align-items:center; gap:16px; margin:12px 0 16px; }
+.inline-explanation .explanation-heading h2 { flex:1; min-width:0; margin:0; }
+.report-score-row { display:flex; align-items:center; justify-content:space-between; gap:24px; margin-bottom:12px; }
+.report-score-row .report-score { min-width:0; margin:0; }
+.inline-explanation,.report-hero { container-type:inline-size; }
+@container(max-width:280px){
+ .explanation-heading>[data-mascot-pose],.report-score-row>[data-mascot-pose]{display:none}
+}
