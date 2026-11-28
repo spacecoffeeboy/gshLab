@@ -10,4 +10,4 @@ Validation: production build and 23 unit tests passed; browser suites cover six 
 
 Review branch only. No main merge or production publication; Preview URL work was withdrawn by the user.
 
-The hero's current Gari/Roro SVGs are now recorded as Originals. An experimental monochrome derived pose sheet adds a small waving Gari only in expanded Standard explanations and a winking/wing-thumbs-up Roro only beside normally completed report scores. No grade-dependent reactions or decoration during Time Attack/timeout/error states. Narrow containers hide companions for enlarged-text readability. Original artwork and quiz logic remain unchanged.
+The current hero Gari/Roro SVGs are preserved as versioned Originals with a rendered reference, integrity manifest and future-use instructions. Original storage and illustration experiments are independent from UI placement; no companion poses are rendered in the quiz/report screens.

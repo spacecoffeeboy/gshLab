@@ -71,10 +71,8 @@ Shared header follows the user's new screenshot: round indigo R on the left; R·
 
 The user requested neutral stones and correcting Gari’s footing. Reuse existing system grey #7C8494 for the supplied stone fills; no new color or stroke. Lower Gari to top 18% in the desktop scene and 11.5% in the mobile scene, keeping its scale and path geometry. This supersedes the earlier indigo-stone choice. Check both feet against the left stepping stone at desktop and narrow mobile widths.
 
-## Original mascots and placement trial (v0.9)
+## Versioned Original storage; placement trial withdrawn
 
-Originals are the current hero SVGs, unchanged in this iteration. A derived monochrome pose sheet is a PNG trial generated from an actual render of those originals; it is not claimed to be final editable vector artwork.
+The user withdrew the Standard-explanation and completed-report companion placements. Those components/styles and runtime asset references are removed. Quiz/report screens return to their pre-trial layout; hero originals and stone alignment remain unchanged.
 
-Placement was evaluated before insertion: Gari’s welcoming wave belongs beside an expanded Standard explanation, away from the question/choices. Roro’s wink/wing thumbs-up fits the open space beside the completed report score. Both are decorative and independent of correctness/grade. No mascot appears before answering, during Time Attack, on timeout reports, or in error/empty states. At most one appears per screen. Static artwork has a reserved aspect ratio; narrow reading containers under 280px hide it so enlarged text wins.
-
-Browser checks cover visibility conditions and title/score non-overlap in addition to normal quiz regression. The hero scene, stone contacts, palette, URLs and scoring remain unchanged.
+Current hero SVGs are preserved byte-for-byte under docs/mascots/originals/v1 with a rendered PNG reference and SHA-256 manifest. AGENTS.md directs future mascot work to inspect these actual references. Experimental poses are archived under docs/mascots/experiments and are not production UI assets or Originals. Placement decisions remain with the user.

@@ -15,3 +15,7 @@ Before UI work, read `docs/CODEX_REBRANDING_HANDOFF.md`. It is the current scree
 ## Current shared UI source
 
 For public UI, read `brand.md` and `content-design.md` first. The user authorized applying their color, type, spacing, controls and copy across subroutes. `docs/UI_SYSTEM_APPLICATION.md` records implementation choices and outstanding policy decisions. The former lime system is historical. Preserve the documented URLs and keep language/timer independent. Time Attack now requires explicit submission and defers answer feedback until results; Standard retains immediate checks.
+
+## Mascot originals
+
+Before Gari/Roro illustration or pose work, read `docs/mascots/ORIGINALS.md` and inspect `docs/mascots/originals/v1/reference.png` plus the SVG masters. Use those actual files as generation/edit references; do not reconstruct from chat memory or experimental poses. Do not overwrite the versioned originals. The user withdrew the explanation/report companion placements; do not reinsert them without a new placement request.

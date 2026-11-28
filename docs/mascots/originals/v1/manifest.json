@@ -1,0 +1,20 @@
+{
+  "version": "originals-v1",
+  "status": "User-designated current hero originals",
+  "characters": {
+    "gari": {
+      "species": "grey heron",
+      "facing": "right",
+      "master": "docs/mascots/originals/v1/gari.svg",
+      "hero_asset": "public/brand/rmne/gari.svg",
+      "sha256": "a6368219005d3c68952cb687891653bc4b9031594008b8b4df7ef7c2f53af619"
+    },
+    "roro": {
+      "species": "little egret",
+      "facing": "left",
+      "master": "docs/mascots/originals/v1/roro.svg",
+      "hero_asset": "public/brand/rmne/roro.svg",
+      "sha256": "0b6e4eec16bfeb951c49d480ce7f90b0e6179452d8d5086f384ba4246a163171"
+    }
+  }
+}
