@@ -7,6 +7,7 @@
  --border:#e2e5eb;
  --input:#7c8494;
  --brand:#3155e7;
+ --brand-coral:#ed765e; /* Logo dots only; never functional feedback. */
  --brand-hover:#2848cb;
  --brand-pressed:#213ca8;
  --on-brand:#fff;

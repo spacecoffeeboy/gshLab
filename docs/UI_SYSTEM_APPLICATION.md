@@ -55,4 +55,10 @@ Standard preserves the existing immediate check, locked first answer and inline 
 
 ## Latest color reduction
 
-The user requested removing green/red functional colors while retaining primary indigo. Applied neutral aliases for correct, incorrect and disabled states; no new state-specific hex values. Timer urgency and errors use neutral ink, text and symbols. The wordmark’s coral dots also reuse ink, keeping the current visual language to indigo and neutrals. Updated content-design.md to v0.5 (§7.1) and brand.md to match; archived source exports remain historical references.
+The user requested removing green/red functional colors while retaining primary indigo. Applied neutral aliases for correct, incorrect and disabled states; no new state-specific hex values. Timer urgency and errors use neutral ink, text and symbols. Functional UI uses indigo and neutrals. The subsequent request restores logo-only coral dots; they are not feedback colors. Updated content-design.md and brand.md record the current distinction; archived source exports remain historical references.
+
+## Stroke reduction and logo coral (v0.6)
+
+Default controls/options, secondary buttons, timer container, section dividers and footer no longer carry decorative borders. Neutral surfaces, spacing and typographic hierarchy provide grouping. Report statistics and review items use inset padding and subtle backgrounds, not outlines or drop shadows. Selection retains a 2px indigo inset ring; keyboard focus retains its outline. Required text-input boundaries and data-bearing progress meters remain functional. Supplied bird line art is not altered.
+
+The two wordmark dot paths are restored to #ED765E only. Functional status colors remain neutral. content-design.md §§7.1–7.2 and brand.md v0.6 supersede the earlier logo-color reduction.

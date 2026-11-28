@@ -36,6 +36,7 @@ async function complete(page,label,total,width,language='en'){
   assert.equal(await page.getByRole('button',{name:new RegExp('^'+option.id+' ')}).isDisabled(),true,'Standard answers lock immediately');
   if(i===0){
    await page.waitForFunction(()=>['.sample-correct','.is-wrong'].every(selector=>getComputedStyle(document.querySelector(selector)).backgroundColor==='rgb(245, 246, 250)'));
+   assert.equal(await page.locator('.sample-correct').evaluate(el=>getComputedStyle(el).borderTopWidth),'0px','Answer feedback has no decorative outline');
    assert.equal(await page.locator('.sample-correct').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(245, 246, 250)','Correct state uses the shared grey surface');
    assert.equal(await page.locator('.is-wrong').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(245, 246, 250)','Incorrect state reuses the same grey surface');
    await page.getByRole('button',{name:w.view,exact:true}).click();await page.locator('#question-explanation').waitFor();assert.equal(page.url(),base+'/test');
@@ -64,6 +65,7 @@ try{
  for(const width of [320,360,390,768,1024,1440]){
   await page.setViewportSize({width,height:900});await page.goto(base+'/start');await page.evaluate(()=>document.fonts.ready);await fits(page,`bridge ${width}`);
   assert.equal(await page.locator('.level-choice').count(),3);
+  assert.equal(await page.locator('.level-choice').first().evaluate(e=>getComputedStyle(e).borderTopWidth),'0px');
   assert.equal(await page.locator('h1').evaluate(e=>getComputedStyle(e).fontFamily.includes('Roboto')),true);
   assert.equal(await page.locator('body').evaluate(e=>getComputedStyle(e).color),'rgb(23, 24, 28)');
   const button=page.getByRole('button',{name:'Start quiz',exact:true});assert.ok(await button.evaluate(e=>e.getBoundingClientRect().height>=48));

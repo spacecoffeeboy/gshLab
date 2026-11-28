@@ -1,5 +1,5 @@
 /* Provisional landing palette. Existing test UI is intentionally untouched. */
-.stories { --story-blue: var(--landing-accent); --story-tint: var(--landing-canvas); padding: 72px 0 80px; border-top: 1px solid var(--landing-divider); }
+.stories { --story-blue: var(--landing-accent); --story-tint: var(--landing-canvas); padding: 72px 0 80px; border-top: 0; }
 .intro { text-align: center; margin-bottom: 64px; }
 .intro h2 { font-family: 'Inter', sans-serif; font-size: clamp(28px, 4vw, 44px); line-height: 1.15; letter-spacing: -.045em; margin: 12px 0 20px; }
 .intro > p:last-child { color: var(--landing-text-secondary); }
