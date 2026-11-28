@@ -26,8 +26,8 @@ try{
   if([390,1440].includes(width))await page.screenshot({path:`test-results/rmne-${width}.png`,fullPage:true});
   if(width===1440){const title=await page.getByRole('heading',{level:1}).boundingBox();assert.ok(Math.abs(title.y-342)<2,'Desktop reference title y=342');}
   await page.getByRole('link',{name:'Start quiz',exact:true}).click();await page.waitForURL('**/start');
-  assert.equal(await page.getByRole('banner').innerText(),'Almeng-E\nA little more Korea');
-  await page.getByRole('heading',{name:/Where does your/}).waitFor();
+  assert.equal(await page.getByRole('banner').innerText(),'R·MN·E');
+  await page.getByRole('heading',{name:/Find your starting point/}).waitFor();
   await page.getByRole('link',{name:'Home',exact:true}).click();await page.waitForURL(base+'/');
   await page.getByRole('heading',{name:'How well do you know Korea?'}).waitFor();
   await page.close();
@@ -39,8 +39,8 @@ try{
  await page.goto(base+'/discover');await page.waitForURL('**/start');
  assert.equal((await page.goto(base+'/preview')).status(),404);
  assert.equal((await page.goto(base+'/not-a-route')).status(),404);
- await page.goto(base+'/test');await page.getByRole('heading',{name:'Find your starting point first.'}).waitFor();
- await page.goto(base+'/report');await page.getByRole('heading',{name:'Your next discovery starts with a test.'}).waitFor();
+ await page.goto(base+'/test');await page.getByRole('heading',{name:'Choose your starting point first.'}).waitFor();
+ await page.goto(base+'/report');await page.getByRole('heading',{name:'A little discovery starts with a quiz.'}).waitFor();
  await page.goto(base+'/landing-b');await page.evaluate(()=>{document.querySelector('main').style.zoom='2';});
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,'200% zoom reflows without horizontal overflow');
  await page.screenshot({path:'test-results/rmne-390-zoom.png',fullPage:true});

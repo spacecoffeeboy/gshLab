@@ -1,6 +1,5 @@
-.candidate { height: 104px; padding: 28px 48px; background: #fff; }
-.identity { display: inline-flex; align-items: center; gap: 12px; min-height: 48px; color: #17181c; text-decoration: none; font: 700 21px/1.2 'Roboto', 'Noto Sans KR', sans-serif; }
-.identity img { display: block; }
-.identity:focus-visible { outline: 2px solid #3155e7; outline-offset: 4px; border-radius: 4px; }
-@media (max-width: 767px) { .candidate { height: 88px; padding: 20px; } }
-@media (max-width: 359px) { .candidate { padding-inline: 16px; } }
+.header { display:flex; align-items:center; min-height:104px; padding:28px var(--gutter); background:var(--background); }
+.identity { display:inline-flex; align-items:center; gap:12px; min-height:48px; color:var(--foreground); text-decoration:none; font:700 21px/1.2 var(--font-sans); }
+.identity img { display:block; }
+.identity:focus-visible { outline:2px solid var(--brand); outline-offset:2px; border-radius:4px; }
+@media(max-width:767px){.header{min-height:88px;padding-block:20px}}

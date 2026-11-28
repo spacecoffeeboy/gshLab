@@ -36,7 +36,7 @@ try {
   if(width===390||width===1440)await stories.screenshot({path:`test-results/characters-${width}.png`});
   await page.getByRole('link',{name:'START QUIZ',exact:true}).click();
   await page.waitForURL('**/start');
-  assert.equal(await page.locator('body').evaluate(el=>getComputedStyle(el).color),'rgb(17, 17, 17)');
+  assert.equal(await page.locator('body').evaluate(el=>getComputedStyle(el).color),'rgb(23, 24, 28)');
   assert.equal(await page.locator('body').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(255, 255, 255)');
   await page.close();
  }

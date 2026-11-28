@@ -1,0 +1,47 @@
+/* content-design.md §§6–7, 9–10. Confirmed primary; detailed proposals applied as the current implementation baseline. */
+:root {
+ --background:#fff;
+ --foreground:#17181c;
+ --surface:#f5f6fa;
+ --muted-foreground:#575d6b;
+ --border:#e2e5eb;
+ --input:#7c8494;
+ --brand:#3155e7;
+ --brand-hover:#2848cb;
+ --brand-pressed:#213ca8;
+ --on-brand:#fff;
+ --selection:#eef1ff;
+ --success:var(--foreground);
+ --success-surface:var(--surface);
+ --error:var(--foreground);
+ --error-surface:var(--surface);
+ --disabled-surface:var(--surface);
+ --disabled-text:var(--muted-foreground);
+ /* Compatibility for editorial components; new UI uses semantic names. */
+ --lime:var(--brand);
+ --font-sans:'Roboto','Noto Sans KR',sans-serif;
+ --font-display:var(--font-sans);
+ --font-mono:'Roboto',sans-serif;
+ --text-caption:14px;
+ --text-small:16px;
+ --text-body:18px;
+ --text-heading:44px;
+ --space-1:4px;
+ --space-2:8px;
+ --space-3:12px;
+ --space-4:16px;
+ --space-6:24px;
+ --space-8:32px;
+ --space-12:48px;
+ --space-16:64px;
+ --radius-control:12px;
+ --radius-card:12px;
+ --control-height:48px;
+ --gutter:48px;
+ --container:1200px;
+ --reading-width:640px;
+ --motion:160ms;
+}
+@media(min-width:768px) and (max-width:1199px){:root{--gutter:32px;}}
+@media(max-width:767px){:root{--gutter:20px;--text-body:16px;--text-heading:30px;}}
+@media(max-width:359px){:root{--gutter:16px;}}

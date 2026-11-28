@@ -1,18 +1,13 @@
-@import '@fontsource/roboto/latin-400.css';
-@import '@fontsource/roboto/latin-700.css';
-@import '@fontsource/noto-sans-kr/400.css';
-@import '@fontsource/noto-sans-kr/700.css';
-
 /* Candidate-only palette. Confirmed brand tokens precede exported JSX. */
 .candidate {
-  --primary: #3155e7;
-  --ink: #17181c;
-  --muted: #575d6b;
+  --primary: var(--brand);
+  --ink: var(--foreground);
+  --muted: var(--muted-foreground);
   max-width: none;
   padding: 0;
-  background: #fff;
+  background: var(--background);
   color: var(--ink);
-  font-family: 'Roboto', 'Noto Sans KR', sans-serif;
+  font-family: var(--font-sans);
 }
 .hero { padding-top: 22px; overflow: clip; }
 .lockup { display: flex; align-items: flex-start; gap: 2.5157%; width: min(954px, calc(100% - 96px)); aspect-ratio: 954 / 193; margin: 0 auto; }
@@ -20,12 +15,12 @@
 .wordmark img { display: block; width: 100%; height: auto; }
 .seed { flex: 0 0 13.6268%; padding: .757%; margin-top: 2.83%; }
 .seed img { display: block; width: 100%; height: auto; }
-.message { max-width: 840px; margin: 23px auto 0; padding: 0; text-align: center; font: 700 44px/52px 'Roboto', 'Noto Sans KR', sans-serif; letter-spacing: -.44px; }
+.message { max-width: 840px; margin: 23px auto 0; padding: 0; text-align: center; font: 700 44px/52px var(--font-sans); letter-spacing: -.44px; }
 .message span { display: block; }
 .action { margin-top: 32px; text-align: center; position: relative; z-index: 1; }
-.start { display: inline-flex; align-items: center; justify-content: center; gap: 16px; min-width: 208px; min-height: 60px; padding: 16px 28px; border-radius: 30px; background: var(--primary); color: #fff; font-size: 18px; font-weight: 700; line-height: 28px; text-decoration: none; }
-.start:hover { background: #2848cb; }
-.start:active { background: #213ca8; }
+.start { display: inline-flex; align-items: center; justify-content: center; gap: 16px; min-width: 208px; min-height: 60px; padding: 16px 28px; border-radius: 30px; background: var(--primary); color: var(--on-brand); font-size: 18px; font-weight: 700; line-height: 28px; text-decoration: none; }
+.start:hover { background: var(--brand-hover); }
+.start:active { background: var(--brand-pressed); }
 .start:focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; box-shadow: 0 0 0 2px #fff; }
 .start img { flex-shrink: 0; }
 .details { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; column-gap: 12px; row-gap: 4px; margin: 18px 16px 0; color: var(--muted); font-size: 14px; line-height: 24px; }

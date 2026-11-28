@@ -1,3 +1,5 @@
+> Historical scope note: the user subsequently authorized subpage unification and changed Time Attack submission behavior. Current decisions and verification are in `docs/UI_SYSTEM_APPLICATION.md`; `content-design.md` v0.5 is current. Earlier scope/behavior statements below describe the prior iteration.
+
 # Subpage rebranding: baseline audit
 
 Status: historical baseline inventory. Missing sources were subsequently supplied; see RMNE_CANDIDATE_IMPLEMENTATION.md. The latest request narrows implementation to /landing-b; subpage rebranding remains deferred. Missing-input statements below describe the earlier audit, not the current attachment state.

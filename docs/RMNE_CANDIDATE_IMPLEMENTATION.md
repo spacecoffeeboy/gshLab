@@ -1,3 +1,5 @@
+> Historical scope note: the user subsequently authorized subpage unification and changed Time Attack submission behavior. Current decisions and verification are in `docs/UI_SYSTEM_APPLICATION.md`; `content-design.md` v0.5 is current. Earlier scope/behavior statements below describe the prior iteration.
+
 # R·MN·E candidate landing: implementation / PR notes
 
 ## Scope

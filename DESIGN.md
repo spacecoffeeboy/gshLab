@@ -1,4 +1,6 @@
-# Almeng-E — active white / black / lime UI contract
+> Current UI authority: `brand.md` and `content-design.md`. Their shared implementation is `app/design-tokens.css` plus the shared quiz styles in `app/globals.css`. The historical rules below are retained for context, not used to override the current R·MN·E system. See `docs/UI_SYSTEM_APPLICATION.md` for applied decisions.
+
+# Almeng-E — historical white / black / lime UI contract
 
 > Interim rebranding: read [docs/CODEX_REBRANDING_HANDOFF.md](docs/CODEX_REBRANDING_HANDOFF.md) before new UI work. Its latest user-approved screenshot direction takes precedence within the specifically requested region. The rules below describe the existing implementation; preserve them elsewhere until a scoped change is requested. Pastel-blue values and the complete new design system remain provisional.
 
