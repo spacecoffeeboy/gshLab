@@ -4,7 +4,7 @@ import { QuizSessionProvider } from "@/components/quiz-session";
 import { SiteHeader } from "@/components/site-header";
 import { SiteSkipLink } from "@/components/site-chrome";
 export const metadata: Metadata = {
-  title: "Almeng-E — A little more Korea",
+  title: "RMNE- Little Fun to Korea",
   description:
     "How well do you know Korea? Start with one little question and discover a little more.",
 };

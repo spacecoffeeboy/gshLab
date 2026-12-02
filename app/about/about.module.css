@@ -1,0 +1,9 @@
+.page{padding-block:64px 80px;min-height:calc(100svh - 104px)}
+.layout{display:grid;grid-template-columns:minmax(0,640px) minmax(200px,1fr);gap:64px;align-items:center}
+.copy h1{font-size:44px;line-height:52px;margin:12px 0 32px}.pair{margin:0 0 24px}.pair p{margin:0;font-size:18px;line-height:28px}.pair .korean{margin-top:8px;font-size:14px;line-height:24px;color:var(--muted-foreground)}
+.copy>a{margin-top:8px}.stage{position:relative;width:240px;max-width:100%;margin:64px auto;isolation:isolate}.figure{animation:hop 9.2s ease-in-out infinite paused}.figure svg{width:100%;height:auto}.question{position:absolute;right:8px;top:-64px;font:700 64px/1 var(--font-sans);color:var(--foreground);opacity:0;animation:wonder 9.2s ease-in-out infinite paused}
+.stage:has(svg[data-active=true]) .figure,.stage:has(svg[data-active=true]) .question{animation-play-state:running}
+@keyframes wonder{0%,65%,89%,100%{opacity:0;transform:translateY(6px)}68%,86%{opacity:1;transform:translateY(0)}}
+@keyframes hop{0%,87%,91%,95%,100%{transform:translateY(0)}89%,93%{transform:translateY(-12px)}}
+@media(max-width:767px){.page{padding-block:32px 48px;min-height:calc(100svh - 88px)}.layout{grid-template-columns:1fr;gap:32px}.copy h1{font-size:30px;line-height:38px}.pair p{font-size:16px;line-height:26px}.pair .korean{font-size:14px;line-height:24px}.stage{width:180px;margin:48px auto 16px}.question{font-size:48px;top:-48px}}
+@media(prefers-reduced-motion:reduce){.figure,.question{animation:none;transform:none}.question{display:none}}

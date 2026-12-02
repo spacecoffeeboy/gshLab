@@ -24,7 +24,7 @@ try{
  assert.equal(await page.locator('[data-artwork="almenge"] [class*="pupils"]').first().evaluate(el=>getComputedStyle(el).animationPlayState),'paused');
  await page.emulateMedia({reducedMotion:'reduce'});
  assert.ok((await page.locator('[class*="pupils"]').evaluateAll(els=>els.map(el=>getComputedStyle(el).animationName))).every(v=>v==='none'));
- await page.getByRole('link',{name:'Start quiz',exact:true}).click();await page.waitForURL('**/start');
+ await page.getByRole('link',{name:'Start Quiz',exact:true}).click();await page.waitForURL('**/start');
  assert.equal(await page.locator('.core-mascot').count(),1);
  assert.deepEqual(errors,[]);
  console.log('PASS: four distinct pupil patterns/durations; offscreen pause; reduced-motion static; quiz CTA unaffected.');

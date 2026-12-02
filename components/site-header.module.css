@@ -12,3 +12,5 @@
  .wordmark{font-size:28px;line-height:32px}
  .tagline{font-size:11px;line-height:14px}
 }
+
+.navigation{margin-left:auto;padding-left:16px}.navigation a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:8px 4px;color:var(--foreground);font:700 14px/20px var(--font-sans);text-decoration:none;letter-spacing:.04em}.navigation a:hover{text-decoration:underline;text-underline-offset:4px}

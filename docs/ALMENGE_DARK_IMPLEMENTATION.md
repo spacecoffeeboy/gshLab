@@ -29,3 +29,6 @@ Reduced excessive off-canvas offsets so WiFi, grill and transit retain recogniza
 
 ## WiFi/grill separation and transit topology correction
 Moved grill upward and WiFi downward; moved animated eyes to the lower-right pork piece in both static SVG and runtime inline copy. Restored closed Line2 ring, southwest-to-northeast Line1 crossing west-side ring stations, and northwest/central/southeast Line3 with central and south ring intersections. Stroke28, station radius7. Abstract schematic, not a routing map. Browser checks now explicitly reject grill/WiFi overlap and require a closed ring, in addition to full pupil visibility and existing navigation/motion checks. Desktop/mobile screenshots were inspected after tests passed.
+
+## ABOUT and shared naming
+Added `/about` and a right-aligned ABOUT navigation link. Shared public title is `RMNE- Little Fun to Korea`, hero/about CTA `Start Quiz`. English-first explanation with14px Korean below each paragraph, copy left/mascot right, stacked on mobile. Reuses approved SVG/gaze, synchronized question during upward look and two small hops, both paused offscreen and disabled for reduced motion. Production build, four-width ABOUT browser checks and five-width landing checks pass. Existing quiz/session behavior unchanged.

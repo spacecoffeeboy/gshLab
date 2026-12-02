@@ -11,7 +11,7 @@ async function fits(page,label){assert.equal(await page.evaluate(()=>document.do
 async function capture(page,name){await page.evaluate(()=>document.fonts.ready);await page.mouse.move(0,0);await page.screenshot({path:`test-results/${name}.png`,fullPage:true,animations:'disabled'});}
 async function init(page){page.on('pageerror',e=>errors.push(e.message));await page.addInitScript(()=>{for(const key of ['localStorage','sessionStorage'])Object.defineProperty(window,key,{get(){throw Error('No persistence');}});});}
 async function begin(page,label,mode='standard',language='en'){
- await page.goto(base+'/landing-b');await page.getByRole('link',{name:'Start quiz',exact:true}).click();await page.waitForURL('**/start');
+ await page.goto(base+'/landing-b');await page.getByRole('link',{name:'Start Quiz',exact:true}).click();await page.waitForURL('**/start');
  await page.getByRole('heading',{name:'Find your starting point.',exact:true}).waitFor();
  assert.equal(await page.getByRole('button',{name:'Start quiz',exact:true}).isDisabled(),true);
  if(language==='ko')await page.getByRole('button',{name:'한국어',exact:true}).click();
