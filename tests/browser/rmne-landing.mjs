@@ -21,6 +21,10 @@ try{
    const title=await page.locator('h1').boundingBox();
    for(const asset of ['wifi','metro','grill']){
     const rect=await page.locator(`[data-artwork="${asset}"]`).boundingBox();
+    for(const pupil of await page.locator(`[data-artwork="${asset}"] [class*="pupils"]`).all()){
+     const eye=await pupil.boundingBox();const clip=await page.locator('main').boundingBox();
+     assert.ok(eye.x>=0&&eye.x+eye.width<=width&&eye.y>=clip.y&&eye.y+eye.height<=clip.y+clip.height,`${asset} pupils fully visible at ${width}`);
+    }
     const overlap=(a,b)=>a.x<b.x+b.width&&a.x+a.width>b.x&&a.y<b.y+b.height&&a.y+a.height>b.y;
     assert.equal(overlap(rect,box),false,`${asset} CTA clear at ${width}`);
     assert.equal(overlap(rect,title),false,`${asset} title clear at ${width}`);

@@ -23,3 +23,6 @@ Removed fixed hero minimum700/760/800px and bottom240px reserve. Hero now fills 
 
 ## Independent hero eye motion
 `HeroArtwork` renders approved inline SVG path copies with CSS-only pupil transforms. Four different keyframes and9.2/12.6/10.8/14.4-second cycles; no eyebrow/body/route changes. IntersectionObserver and page visibility pause motion; reduced-motion removes animation. No frame timers or dependencies. Subroute mascots remain static. Browser checks sample four different animation transforms and durations, offscreen pause, reduced-motion and quiz entry.
+
+## Visible-object correction
+Reduced excessive off-canvas offsets so WiFi, grill and transit retain recognizable shapes and complete pupils. Desktop central text width adapts to the edge object columns; tablet/mobile keep the object row above the lockup. Browser tests now assert pupil bounds stay entirely inside viewport and hero clip for each object across all five widths. Build, no-forced-scroll and navigation checks pass.
