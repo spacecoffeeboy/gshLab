@@ -17,3 +17,6 @@ Bridge:104/72px character slot alongside title, description full width below. Qu
 Production build and existing unit/content tests passed. Browser journey suite checks six widths320/360/390/768/1024/1440, Standard immediate feedback and inline explanations, full15/15/7 sets, Korean controls/report, timed draft changes/submission/final answer/deadline, retry/reset, redirect,404,200% zoom and reduced motion. Landing checks bothURLs, fivewidths, no bird assets, no horizontal overflow, keyboard/home/start navigation, loaded assets, artwork/title/CTA separation. Screens were visually inspected at390 and1440.
 
 Only the public implementation is committed; cancelled Figma exporter and untracked storyboard are excluded. Vercel production status must be checked separately; a successful Git push is not evidence of Ready.
+
+## Top-edge object placement follow-up
+Removed fixed hero minimum700/760/800px and bottom240px reserve. Hero now fills viewport minus shared header and grows only when content requires it. Grill/metro occupy top edges beside or above logo; tablet/mobile WiFi uses the upper band. SVG geometry is unchanged. Landing/browser checks confirm no forced scroll at390/1440 widths and no title/CTA collisions at all five widths. Build passes. Eye animation was discussed only, not implemented.

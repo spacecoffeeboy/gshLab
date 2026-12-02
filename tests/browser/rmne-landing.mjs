@@ -15,6 +15,7 @@ try{
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
    assert.ok(await page.evaluate(()=>[...document.images].every(i=>i.complete&&i.naturalWidth)));
    assert.equal(await page.locator('img[src*="gari"],img[src*="roro"]').count(),0);
+   if([390,1440].includes(width))assert.ok(await page.evaluate(()=>document.documentElement.scrollHeight<=innerHeight+1),'No forced hero scroll');
    const cta=page.getByRole('link',{name:'Start quiz',exact:true}),box=await cta.boundingBox();
    assert.equal(await cta.getAttribute('href'),'/start');assert.ok(box.height>=48);
    const title=await page.locator('h1').boundingBox();
