@@ -22,9 +22,9 @@ try{
    const wifi=await page.locator('[data-artwork="wifi"]').boundingBox(),grill=await page.locator('[data-artwork="grill"]').boundingBox();
    assert.ok(wifi.x>=grill.x+grill.width||grill.x>=wifi.x+wifi.width||wifi.y>=grill.y+grill.height||grill.y>=wifi.y+wifi.height,`Grill and WiFi separated at ${width}`);
    const loop=page.locator('[data-artwork="metro"] [data-line="2"] path');
-   assert.match(await loop.getAttribute('d'),/Z$/,'Line 2 is a closed loop');
+   assert.equal(await loop.getAttribute('d'),'M110 350V200Q110 140 170 140H460','Latest screenshot geometry');
    assert.equal(await loop.getAttribute('stroke-width'),'28');
-   for(const path of await page.locator('[data-artwork="metro"] path').all())assert.doesNotMatch(await path.getAttribute('d'),/[CQAST]/i,'Transit uses straight segments only');
+   for(const path of await page.locator('[data-artwork="metro"] path').all())assert.doesNotMatch(await path.getAttribute('d'),/[LCAST]/i,'No diagonal segments or arbitrary curves');
    for(const asset of ['wifi','metro','grill']){
     const rect=await page.locator(`[data-artwork="${asset}"]`).boundingBox();
     for(const pupil of await page.locator(`[data-artwork="${asset}"] [class*="pupils"]`).all()){

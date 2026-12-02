@@ -25,3 +25,5 @@ content-design.md v0.12 and brand.md replace earlier bird and white-canvas rules
 
 ## Review burden
 For hero layout changes, verify object-to-object overlap and full eye visibility as well as text/CTA separation at mobile and desktop sizes before delivery. Do not offload routine alignment to the user. Transit drawings must preserve the user's specified actual-line topology (Line2 loop, Line1 southwest/northeast, Line3 northwest/southeast), not arbitrary parallel decorative curves.
+
+Latest transit override: content-design.md v0.12.7 supersedes earlier topology instructions. Match the latest attached reference: horizontal orange and horizontal/vertical green/blue with rounded 90-degree connectors only. No diagonal segments, chamfers or reconstructed geographical bends.
