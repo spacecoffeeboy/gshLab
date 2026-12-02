@@ -51,7 +51,7 @@ async function complete(page,label,total,width,language='en'){
  await page.locator('.report-review-item').first().locator('summary').click();await page.locator('.review-explanation').first().waitFor();await fits(page,`report ${width}`);
  if([390,1440].includes(width))await capture(page,`level-report-${width}-${language}`);
  if(language==='ko'){
-  assert.equal(await page.getByRole('banner').getAttribute('lang'),'ko');assert.equal(await page.locator('footer').getAttribute('lang'),'ko');
+  assert.equal(await page.getByRole('banner').getAttribute('lang'),'ko');assert.equal(await page.locator('footer').count(),0);
   await page.getByRole('heading',{name:'한국 알아보기 결과',exact:true}).waitFor();
  }
  await page.getByRole('link',{name:w.retry,exact:true}).click();await page.waitForURL('**/start');

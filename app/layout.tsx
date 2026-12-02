@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { QuizSessionProvider } from "@/components/quiz-session";
 import { SiteHeader } from "@/components/site-header";
-import { SiteSkipLink, SiteFooter } from "@/components/site-chrome";
+import { SiteSkipLink } from "@/components/site-chrome";
 export const metadata: Metadata = {
   title: "Almeng-E — A little more Korea",
   description:
@@ -16,7 +16,6 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           <SiteSkipLink />
           <SiteHeader />
           {children}
-          <SiteFooter />
         </QuizSessionProvider>
       </body>
     </html>
