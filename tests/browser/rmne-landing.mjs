@@ -24,6 +24,7 @@ try{
    const loop=page.locator('[data-artwork="metro"] [data-line="2"] path');
    assert.match(await loop.getAttribute('d'),/Z$/,'Line 2 is a closed loop');
    assert.equal(await loop.getAttribute('stroke-width'),'28');
+   for(const path of await page.locator('[data-artwork="metro"] path').all())assert.doesNotMatch(await path.getAttribute('d'),/[CQAST]/i,'Transit uses straight segments only');
    for(const asset of ['wifi','metro','grill']){
     const rect=await page.locator(`[data-artwork="${asset}"]`).boundingBox();
     for(const pupil of await page.locator(`[data-artwork="${asset}"] [class*="pupils"]`).all()){
