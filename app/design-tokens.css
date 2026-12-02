@@ -1,17 +1,19 @@
 /* content-design.md §§6–7, 9–10. Confirmed primary; detailed proposals applied as the current implementation baseline. */
 :root {
- --background:#fff;
- --foreground:#17181c;
- --surface:#f5f6fa;
- --muted-foreground:#575d6b;
- --border:#e2e5eb;
- --input:#7c8494;
+ --background:#1c1d21;
+ --foreground:#f4f2ed;
+ --surface:#292b33;
+ --muted-foreground:#b1b4c0;
+ --border:#363945;
+ --input:#8d93a5;
  --brand:#3155e7;
+ --brand-readable:#a5b7ff;
+ --focus:#a5b7ff;
  --brand-coral:#ed765e; /* Logo dots only; never functional feedback. */
  --brand-hover:#2848cb;
  --brand-pressed:#213ca8;
  --on-brand:#fff;
- --selection:#eef1ff;
+ --selection:#262e52;
  --success:var(--foreground);
  --success-surface:var(--surface);
  --error:var(--foreground);

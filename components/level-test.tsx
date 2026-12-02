@@ -5,6 +5,7 @@ import {useRouter} from 'next/navigation';
 import {questionById,formatTime,TIME_LIMIT_MS} from '@/lib/quiz-bank';
 import {uiCopy,levelText,modeText,categoryText,positionText,submittedText} from '@/lib/ui-copy';
 import {useQuizSession} from './quiz-session';
+import {CoreMascot} from './core-mascot';
 import {Icon} from './icon';
 import {SuccessTick} from './success-tick';
 export function LevelTest(){const {run}=useQuizSession();return <LevelTestRun key={run?.id??'no-run'}/>;}
@@ -48,6 +49,7 @@ function LevelTestRun(){
  return <main id="main-content" lang={lang} className="test-shell level-test-shell">
   <div className="test-topline"><Link href="/start" className="text-button" onClick={clear}><Icon name="back"/> {t.setup}</Link><span>{levelText(run.level,lang).label} · {lang==='ko'?'한국어':'English'} · {modeText(run.mode,lang)}</span></div>
   {remaining!==null&&<section className="timer-panel" aria-label={t.timerName}><div className="timer-caption"><span>{t.remaining}</span><span className={`test-clock ${remaining<60000?'clock-low':''}`} role="timer" aria-label={`${t.remaining} ${formatTime(remaining)}`}>{formatTime(remaining)}</span></div><div className={`time-progress ${remaining<60000?'time-progress-low':''}`} role="progressbar" aria-label={t.remaining} aria-valuemin={0} aria-valuemax={TIME_LIMIT_MS/1000} aria-valuenow={Math.ceil(remaining/1000)} aria-valuetext={`${t.remaining} ${formatTime(remaining)}`}><span style={{width:`${remaining/TIME_LIMIT_MS*100}%`}}/></div></section>}
+  <div className="quiz-companion"><CoreMascot/><span>{timed?(lang==='ko'?'고르고, 제출하고, 계속 발견해요.':'Pick, submit, and keep discovering.'):t.noTimer}</span></div>
   <div className="test-progress-label"><span>{positionText(index+1,run.questionIds.length,lang)}</span><span>{submittedText(answered,lang)}</span></div>
   <div className="test-progress" role="progressbar" aria-label={t.progress} aria-valuemin={0} aria-valuemax={run.questionIds.length} aria-valuenow={answered}><span style={{width:`${answered/run.questionIds.length*100}%`}}/></div>
   <section className="test-question" lang={lang} data-question-id={q.id} aria-labelledby="level-question-title"><p className="eyebrow">{categoryText(q.category,lang)} · {q.type==='ox'?t.trueFalse:t.multiple}</p><h1 id="level-question-title" ref={heading} tabIndex={-1}>{q.prompt}</h1>

@@ -17,7 +17,7 @@
   box-sizing: border-box;
 }
 html {
-  color-scheme: light;
+  color-scheme: dark;
   scroll-padding-block: 24px 112px;
 }
 body {
@@ -57,7 +57,7 @@ button:focus-visible,
 a:focus-visible,
 input:focus-visible,
 summary:focus-visible {
-  outline: 2px solid var(--brand);
+  outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
 :where(h1, h2, h3)[tabindex="-1"]:focus {
@@ -1329,7 +1329,7 @@ details[open] > summary::after {
 .level-choice>span:not(.level-choice-title) { font-size:18px; line-height:28px; }
 .level-choice small { color:var(--muted-foreground); font-size:14px; line-height:20px; }
 :is(.level-choice,.mode-choice,.segment):hover:not(.is-selected) { background:var(--border); }
-.is-selected { box-shadow:inset 0 0 0 2px var(--brand); background:var(--selection); }
+.is-selected { box-shadow:inset 0 0 0 2px var(--focus); background:var(--selection); }
 .bridge-segments,.mode-choices { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
 .segment { min-height:48px; padding:12px 16px; display:flex; align-items:center; justify-content:space-between; gap:12px; font-size:16px; line-height:24px; font-weight:700; }
 .mode-choice { position:relative; min-height:128px; padding:16px; display:flex; flex-direction:column; gap:8px; }
@@ -1350,7 +1350,7 @@ details[open] > summary::after {
 .test-question .options { margin:0; gap:12px; }
 .test-question .option { width:100%; min-height:56px; padding:16px; gap:12px; border:0; border-radius:var(--radius-control); background:var(--surface); color:var(--foreground); font-size:18px; line-height:26px; font-weight:500; text-align:left; }
 .test-question .option:hover:not(:disabled) { background:var(--border); }
-.test-question .option.chosen { background:var(--selection); box-shadow:inset 0 0 0 2px var(--brand); }
+.test-question .option.chosen { background:var(--selection); box-shadow:inset 0 0 0 2px var(--focus); }
 .test-question .option.sample-correct { background:var(--success-surface); box-shadow:none; }
 .test-question .option.is-wrong { background:var(--error-surface); box-shadow:none; }
 .test-question .option:disabled { opacity:1; cursor:default; }
@@ -1440,6 +1440,15 @@ footer { font-size:14px; line-height:20px; padding-block:24px; }
 [lang=ko] { word-break:keep-all; overflow-wrap:anywhere; }
 @media(max-width:767px){h2{font-size:24px;line-height:32px}body{line-height:1.625}}
 
-.selection-label { color:var(--brand); font-size:14px; line-height:20px; font-weight:500; }
+.selection-label { color:var(--brand-readable); font-size:14px; line-height:20px; font-weight:500; }
 [lang=ko] :is(h1,h2,h3) { letter-spacing:0; }
 .clock-low { text-decoration:underline; text-underline-offset:4px; }
+
+/* Almenge's quiet, dedicated space: never inside a question or answer. */
+.companion-intro{display:grid;grid-template-columns:minmax(0,1fr) 104px;gap:32px;align-items:center;margin-bottom:32px}
+.companion-intro h1{font-size:44px;line-height:52px;margin:12px 0}
+.core-mascot{display:block;width:104px;height:104px;object-fit:contain;flex-shrink:0}
+.quiz-companion{display:flex;align-items:center;gap:16px;margin:0 0 24px;color:var(--muted-foreground);font-size:14px;line-height:20px}
+.quiz-companion .core-mascot{width:64px;height:64px}
+.report-heading{display:flex;align-items:center;justify-content:space-between;gap:32px;margin-bottom:24px}.report-heading h1{margin-bottom:0}
+@media(max-width:767px){.companion-intro{grid-template-columns:minmax(0,1fr) 72px;gap:16px}.companion-intro h1{font-size:30px;line-height:38px}.core-mascot{width:72px;height:72px}.report-heading{gap:16px}.quiz-companion .core-mascot{width:56px;height:56px}}

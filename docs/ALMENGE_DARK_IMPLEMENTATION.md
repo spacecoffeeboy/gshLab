@@ -1,0 +1,19 @@
+# Approved dark Almenge experience
+
+2026-12-03 · content-design.md v0.12.
+
+## Applied scope
+`/` and `/landing-b` now share `AlmengeHero`. Existing URLs and metadata remain; root no longer serves the retired rolling bird landing. Shared dark semantic tokens cover header, bridge, quiz, report, footer and recovery. `/discover` still redirects to `/start`; production `/preview` stays404. Quiz state, bank, scoring, bilingual content and independent time/language selection are unchanged.
+
+## Reference and decisions
+Latest approved generated dark hero is composition reference; it is not used as a flattened production image. Existing wordmark/Almenge SVG reused, wordmark MN switched to warm white, brow removed from mascot. Eyes remain large; no new poses or arbitrary character reconstruction. WiFi and transit retained as meaningful everyday Korea objects. User's screenshot geometry for transit kept: orange horizontal, green right-angle turn, blue right-angle turn in front. Pork-belly grill is the accepted third symbol. Cropping leaves recognition and eyes visible while center stays clear.
+
+Colors/radii/type/gutters follow v0.12. This supersedes v0.11 white proposal and bird-story rules. Shared header is retained rather than silently removing home navigation. Hero64/56px CTA differs from shared48px control to preserve hierarchy. Lighter indigo is used for small selected text and focus to avoid low contrast on dark surfaces. Neutral state feedback remains neutral.
+
+## Subroute placements
+Bridge:104/72px character slot alongside title, description full width below. Quiz:64/56px slot outside question in mode/progress introduction. Report:104/72px next to result title, no score overlap. No mascot occupies answer, question or explanation space; no time-attack feedback is leaked. Images decorative and static.
+
+## Checks
+Production build and existing unit/content tests passed. Browser journey suite checks six widths320/360/390/768/1024/1440, Standard immediate feedback and inline explanations, full15/15/7 sets, Korean controls/report, timed draft changes/submission/final answer/deadline, retry/reset, redirect,404,200% zoom and reduced motion. Landing checks bothURLs, fivewidths, no bird assets, no horizontal overflow, keyboard/home/start navigation, loaded assets, artwork/title/CTA separation. Screens were visually inspected at390 and1440.
+
+Only the public implementation is committed; cancelled Figma exporter and untracked storyboard are excluded. Vercel production status must be checked separately; a successful Git push is not evidence of Ready.

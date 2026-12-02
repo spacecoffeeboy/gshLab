@@ -1,3 +1,5 @@
+> Current UI: approved dark Almenge hero at `/` and `/landing-b`; matching `/start`, `/test`, `/report`. See `content-design.md` v0.12 and `docs/ALMENGE_DARK_IMPLEMENTATION.md`. Earlier landing A/B comparison and bird descriptions below are historical.
+
 # Almeng-E — a little more Korea
 
 Node.js / Next.js. Vercel production follows GitHub main.

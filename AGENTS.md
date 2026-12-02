@@ -19,3 +19,6 @@ For public UI, read `brand.md` and `content-design.md` first. The user authorize
 ## Mascot originals
 
 Before Gari/Roro illustration or pose work, read `docs/mascots/ORIGINALS.md` and inspect `docs/mascots/originals/v1/reference.png` plus the SVG masters. Use those actual files as generation/edit references; do not reconstruct from chat memory or experimental poses. Do not overwrite the versioned originals. The user withdrew the explanation/report companion placements; do not reinsert them without a new placement request.
+
+## Latest approved hero and mascot pivot
+content-design.md v0.12 and brand.md replace earlier bird and white-canvas rules. Use public/brand/almenge-core assets. / and /landing-b share AlmengeHero. Preserve original transit SVG geometry, eyes without eyebrows, cropped edge objects and central negative space. Gari/Roro are archive only.

@@ -1,0 +1,20 @@
+/* Scoped handoff: no global theme or quiz changes. */
+.hero { --core-brand:#3155E7; --core-ink:#17181C; --core-muted:#575D6B; position:relative; isolation:isolate; overflow:clip; background:#fff; color:var(--core-ink); min-height:720px; padding:96px 48px 180px; box-sizing:border-box; font-family:var(--font-sans,Roboto,Arial,sans-serif); }
+.content { position:relative; z-index:1; max-width:840px; margin:auto; text-align:center; }
+.lockup { display:flex; align-items:center; gap:20px; width:min(100%,640px); margin:0 auto; }
+.wordmark { display:block; width:79%; height:auto; }
+.mascot { display:block; width:18%; height:auto; }
+.title { margin:32px 0 0; font-size:44px; line-height:52px; letter-spacing:-.44px; font-weight:700; }
+.title span { display:block; }
+.action { margin-top:48px; }
+.cta { display:inline-flex; align-items:center; justify-content:center; gap:16px; min-height:60px; min-width:208px; box-sizing:border-box; padding:16px 28px; border-radius:30px; color:#fff; background:var(--core-brand); font-size:18px; line-height:28px; font-weight:700; text-decoration:none; }
+.cta:hover { background:#2848CB; }
+.cta:active { background:#213CA8; }
+.cta:focus-visible { outline:2px solid #3155E7; outline-offset:4px; }
+.details { margin:16px 0 0; color:var(--core-muted); font-size:14px; line-height:24px; font-weight:400; }
+.wifi,.metro { position:absolute; z-index:0; pointer-events:none; height:auto; }
+.wifi { width:280px; left:-112px; bottom:40px; transform:rotate(-22deg); }
+.metro { width:400px; right:-120px; bottom:-64px; }
+@media(min-width:1200px) { .hero { min-height:800px; padding-top:120px; } }
+@media(max-width:767px) { .hero { min-height:680px; padding:64px 20px 220px; } .lockup { gap:10px; max-width:430px; } .title { margin-top:32px; font-size:30px; line-height:38px; letter-spacing:-.3px; } .action { margin-top:32px; } .wifi { width:180px; left:-76px; bottom:32px; } .metro { width:260px; right:-116px; bottom:-32px; } }
+@media(max-width:359px) { .hero { padding-inline:16px; } .title { font-size:30px; line-height:38px; } }
