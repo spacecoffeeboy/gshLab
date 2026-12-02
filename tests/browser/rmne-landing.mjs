@@ -20,7 +20,7 @@ try{
    assert.equal(await cta.getAttribute('href'),'/start');assert.ok(box.height>=48);
    const title=await page.locator('h1').boundingBox();
    for(const asset of ['wifi','metro','grill']){
-    const rect=await page.locator(`img[src$="/${asset}.svg"]`).boundingBox();
+    const rect=await page.locator(`[data-artwork="${asset}"]`).boundingBox();
     const overlap=(a,b)=>a.x<b.x+b.width&&a.x+a.width>b.x&&a.y<b.y+b.height&&a.y+a.height>b.y;
     assert.equal(overlap(rect,box),false,`${asset} CTA clear at ${width}`);
     assert.equal(overlap(rect,title),false,`${asset} title clear at ${width}`);

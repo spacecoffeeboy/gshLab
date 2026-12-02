@@ -20,3 +20,6 @@ Only the public implementation is committed; cancelled Figma exporter and untrac
 
 ## Top-edge object placement follow-up
 Removed fixed hero minimum700/760/800px and bottom240px reserve. Hero now fills viewport minus shared header and grows only when content requires it. Grill/metro occupy top edges beside or above logo; tablet/mobile WiFi uses the upper band. SVG geometry is unchanged. Landing/browser checks confirm no forced scroll at390/1440 widths and no title/CTA collisions at all five widths. Build passes. Eye animation was discussed only, not implemented.
+
+## Independent hero eye motion
+`HeroArtwork` renders approved inline SVG path copies with CSS-only pupil transforms. Four different keyframes and9.2/12.6/10.8/14.4-second cycles; no eyebrow/body/route changes. IntersectionObserver and page visibility pause motion; reduced-motion removes animation. No frame timers or dependencies. Subroute mascots remain static. Browser checks sample four different animation transforms and durations, offscreen pause, reduced-motion and quiz entry.

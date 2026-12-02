@@ -1,0 +1,12 @@
+.art{display:block;overflow:visible;pointer-events:none}
+.pupils{animation-timing-function:ease-in-out;animation-iteration-count:infinite;animation-play-state:paused}
+.art[data-active=true] .pupils{animation-play-state:running}
+.art[data-artwork=almenge] .pupils{animation-duration:9.2s;animation-name:core-look}
+.art[data-artwork=wifi] .pupils{animation-duration:12.6s;animation-name:wifi-look}
+.art[data-artwork=metro] .pupils{animation-duration:10.8s;animation-name:metro-look}
+.art[data-artwork=grill] .pupils{animation-duration:14.4s;animation-name:grill-look}
+@keyframes core-look{0%,18%,100%{transform:translate(0,0)}21%,40%{transform:translate(7px,-2px)}43%,65%{transform:translate(3px,3px)}68%,86%{transform:translate(0,-3px)}}
+@keyframes wifi-look{0%,26%,100%{transform:translate(0,0)}29%,49%{transform:translate(-6px,2px)}52%,73%{transform:translate(-2px,-3px)}76%,91%{transform:translate(2px,0)}}
+@keyframes metro-look{0%,11%,100%{transform:translate(0,0)}14%,38%{transform:translate(2px,-2px)}41%,62%{transform:translate(-5px,0)}65%,88%{transform:translate(-1px,3px)}}
+@keyframes grill-look{0%,35%,100%{transform:translate(0,0)}38%,55%{transform:translate(-3px,-3px)}58%,77%{transform:translate(2px,1px)}80%,94%{transform:translate(-6px,2px)}}
+@media(prefers-reduced-motion:reduce){.art[data-artwork] .pupils{animation:none;transform:none}}
