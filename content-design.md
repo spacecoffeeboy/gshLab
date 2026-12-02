@@ -946,3 +946,6 @@ tablet는 상단184px 정보 시작, 와이파이120px 중앙/top16, 불판230px
 
 ## v0.13.1 · 모바일 보조 객체 숨김
 768px 미만에서는 삼겹살·와이파이·노선 SVG를 display:none으로 숨긴다. 중앙 로고 옆 알맹이와 CTA는 유지한다. 숨긴 객체를 위한 상단176px 예약 여백도48px로 줄인다. tablet/desktop과 ABOUT 캐릭터는 그대로 유지한다.
+
+## ABOUT 내비게이션
+/about에서는 우측 ABOUT 링크를 Home으로 바꾸고 /로 이동한다. 다른 화면에서는 ABOUT → /about을 유지한다.
