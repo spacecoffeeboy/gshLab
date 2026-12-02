@@ -26,3 +26,6 @@ Removed fixed hero minimum700/760/800px and bottom240px reserve. Hero now fills 
 
 ## Visible-object correction
 Reduced excessive off-canvas offsets so WiFi, grill and transit retain recognizable shapes and complete pupils. Desktop central text width adapts to the edge object columns; tablet/mobile keep the object row above the lockup. Browser tests now assert pupil bounds stay entirely inside viewport and hero clip for each object across all five widths. Build, no-forced-scroll and navigation checks pass.
+
+## WiFi/grill separation and transit topology correction
+Moved grill upward and WiFi downward; moved animated eyes to the lower-right pork piece in both static SVG and runtime inline copy. Restored closed Line2 ring, southwest-to-northeast Line1 crossing west-side ring stations, and northwest/central/southeast Line3 with central and south ring intersections. Stroke28, station radius7. Abstract schematic, not a routing map. Browser checks now explicitly reject grill/WiFi overlap and require a closed ring, in addition to full pupil visibility and existing navigation/motion checks. Desktop/mobile screenshots were inspected after tests passed.

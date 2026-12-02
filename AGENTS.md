@@ -22,3 +22,6 @@ Before Gari/Roro illustration or pose work, read `docs/mascots/ORIGINALS.md` and
 
 ## Latest approved hero and mascot pivot
 content-design.md v0.12 and brand.md replace earlier bird and white-canvas rules. Use public/brand/almenge-core assets. / and /landing-b share AlmengeHero. Preserve original transit SVG geometry, eyes without eyebrows, cropped edge objects and central negative space. Gari/Roro are archive only.
+
+## Review burden
+For hero layout changes, verify object-to-object overlap and full eye visibility as well as text/CTA separation at mobile and desktop sizes before delivery. Do not offload routine alignment to the user. Transit drawings must preserve the user's specified actual-line topology (Line2 loop, Line1 southwest/northeast, Line3 northwest/southeast), not arbitrary parallel decorative curves.

@@ -19,6 +19,11 @@ try{
    const cta=page.getByRole('link',{name:'Start quiz',exact:true}),box=await cta.boundingBox();
    assert.equal(await cta.getAttribute('href'),'/start');assert.ok(box.height>=48);
    const title=await page.locator('h1').boundingBox();
+   const wifi=await page.locator('[data-artwork="wifi"]').boundingBox(),grill=await page.locator('[data-artwork="grill"]').boundingBox();
+   assert.ok(wifi.x>=grill.x+grill.width||grill.x>=wifi.x+wifi.width||wifi.y>=grill.y+grill.height||grill.y>=wifi.y+wifi.height,`Grill and WiFi separated at ${width}`);
+   const loop=page.locator('[data-artwork="metro"] [data-line="2"] path');
+   assert.match(await loop.getAttribute('d'),/Z$/,'Line 2 is a closed loop');
+   assert.equal(await loop.getAttribute('stroke-width'),'28');
    for(const asset of ['wifi','metro','grill']){
     const rect=await page.locator(`[data-artwork="${asset}"]`).boundingBox();
     for(const pupil of await page.locator(`[data-artwork="${asset}"] [class*="pupils"]`).all()){
