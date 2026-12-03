@@ -949,3 +949,9 @@ tablet는 상단184px 정보 시작, 와이파이120px 중앙/top16, 불판230px
 
 ## ABOUT 내비게이션
 /about에서는 우측 ABOUT 링크를 Home으로 바꾸고 /로 이동한다. 다른 화면에서는 ABOUT → /about을 유지한다.
+
+## v0.14 · UI 대문자와 정오답 시각 피드백
+이번 사용자 요청이 이전 sentence-case/무채색 피드백 제한보다 우선한다. 영어 버튼·설정 라벨·기능 UI 명칭은 각 단어 첫 글자를 대문자로 표시한다(예: Start Quiz, View Explanation, Submit & See Results, No Time Limit). 설명문·문항·해설·긴 안내 문장은 기존 문장형을 유지하고 한국어에는 영향을 주지 않는다.
+bridge의 Before you begin(한국어 시작하기 전에) 보조 문구를 제거한다. 펼친 해설의 A little more Korea/한국을 조금 더 가까이 eyebrow도 제거하고 제목·본문부터 보여준다.
+Standard 정답은 형광 라임 #D4FF39 2px inset stroke와 체크/tick-pop 180ms, 오답 선택지는 진한 분홍 #E54D91 2px inset stroke와 같은 색 ×로 표시한다. 배경은 기존 #292B33, 본문은 #F4F2ED로 유지해 가독성을 보존한다. 색만으로 상태를 전달하지 않고 기존 정오답 문구·체크·×도 유지한다. 비활성으로 답이 잠긴 뒤에도 stroke는 남긴다. reduced-motion은 tick 효과를 정지한다.
+Time Attack은 제출 전/진행 중 정오답을 공개하지 않는 기존 정책을 유지한다. 이번 피드백 색을 타이머·입력 오류 등 다른 기능으로 확장하지 않는다. 정답 토큰만 --success, 오답 전용 --answer-wrong을 사용한다.

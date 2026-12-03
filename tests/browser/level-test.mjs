@@ -6,14 +6,14 @@ const english=JSON.parse(await readFile(new URL('../../content/quiz-bank-en.json
 const base=process.env.BROWSER_BASE_URL||'http://localhost:3023';
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',args:['--no-sandbox']});
 const errors=[];await mkdir('test-results',{recursive:true});
-const words={en:{levels:{Beginner:'Beginner',Intermediate:'Intermediate',Advanced:'Advanced'},start:'Start quiz',view:'View explanation',next:'Next question',finish:'See my results',submit:'Submit & next',submitEnd:'Submit & see results',retry:'Try another quiz',timed:'Time Attack'},ko:{levels:{Beginner:'초급',Intermediate:'중급',Advanced:'고급'},start:'퀴즈 시작',view:'해설 보기',next:'다음 문제',finish:'결과 보기',submit:'제출하고 다음으로',submitEnd:'제출하고 결과 보기',retry:'다른 퀴즈 풀기',timed:'시간 제한 도전'}};
+const words={en:{levels:{Beginner:'Beginner',Intermediate:'Intermediate',Advanced:'Advanced'},start:'Start Quiz',view:'View Explanation',next:'Next Question',finish:'See My Results',submit:'Submit & Next',submitEnd:'Submit & See Results',retry:'Try Another Quiz',timed:'Time Attack'},ko:{levels:{Beginner:'초급',Intermediate:'중급',Advanced:'고급'},start:'퀴즈 시작',view:'해설 보기',next:'다음 문제',finish:'결과 보기',submit:'제출하고 다음으로',submitEnd:'제출하고 결과 보기',retry:'다른 퀴즈 풀기',timed:'시간 제한 도전'}};
 async function fits(page,label){assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,label);}
 async function capture(page,name){await page.evaluate(()=>document.fonts.ready);await page.mouse.move(0,0);await page.screenshot({path:`test-results/${name}.png`,fullPage:true,animations:'disabled'});}
 async function init(page){page.on('pageerror',e=>errors.push(e.message));await page.addInitScript(()=>{for(const key of ['localStorage','sessionStorage'])Object.defineProperty(window,key,{get(){throw Error('No persistence');}});});}
 async function begin(page,label,mode='standard',language='en'){
  await page.goto(base+'/landing-b');await page.getByRole('link',{name:'Start Quiz',exact:true}).click();await page.waitForURL('**/start');
  await page.getByRole('heading',{name:'Find your starting point.',exact:true}).waitFor();
- assert.equal(await page.getByRole('button',{name:'Start quiz',exact:true}).isDisabled(),true);
+ assert.equal(await page.getByRole('button',{name:'Start Quiz',exact:true}).isDisabled(),true);
  if(language==='ko')await page.getByRole('button',{name:'한국어',exact:true}).click();
  await page.getByRole('button',{name:new RegExp('^'+words[language].levels[label])}).click();
  if(mode==='time-attack')await page.getByRole('button',{name:new RegExp('^'+words[language].timed)}).click();
@@ -36,7 +36,9 @@ async function complete(page,label,total,width,language='en'){
   assert.equal(await page.getByRole('button',{name:new RegExp('^'+option.id+' ')}).isDisabled(),true,'Standard answers lock immediately');
   if(i===0){
    await page.waitForFunction(()=>['.sample-correct','.is-wrong'].every(selector=>getComputedStyle(document.querySelector(selector)).backgroundColor==='rgb(41, 43, 51)'));
-   assert.equal(await page.locator('.sample-correct').evaluate(el=>getComputedStyle(el).borderTopWidth),'0px','Answer feedback has no decorative outline');
+   assert.match(await page.locator('.sample-correct').evaluate(el=>getComputedStyle(el).boxShadow),/212, 255, 57/,'Correct answer has lime stroke');
+   assert.match(await page.locator('.is-wrong').evaluate(el=>getComputedStyle(el).boxShadow),/229, 77, 145/,'Wrong answer has deep pink stroke');
+   assert.equal(await page.locator('#question-explanation .eyebrow').count(),0);
    assert.equal(await page.locator('.sample-correct').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(41, 43, 51)','Correct state uses the shared grey surface');
    assert.equal(await page.locator('.is-wrong').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(41, 43, 51)','Incorrect state reuses the same grey surface');
    await page.getByRole('button',{name:w.view,exact:true}).click();await page.locator('#question-explanation').waitFor();assert.equal(page.url(),base+'/test');
@@ -65,10 +67,11 @@ try{
  for(const width of [320,360,390,768,1024,1440]){
   await page.setViewportSize({width,height:900});await page.goto(base+'/start');await page.evaluate(()=>document.fonts.ready);await fits(page,`bridge ${width}`);
   assert.equal(await page.locator('.level-choice').count(),3);
+  assert.equal(await page.getByText('Before you begin',{exact:true}).count(),0);
   assert.equal(await page.locator('.level-choice').first().evaluate(e=>getComputedStyle(e).borderTopWidth),'0px');
   assert.equal(await page.locator('h1').evaluate(e=>getComputedStyle(e).fontFamily.includes('Roboto')),true);
   assert.equal(await page.locator('body').evaluate(e=>getComputedStyle(e).color),'rgb(244, 242, 237)');
-  const button=page.getByRole('button',{name:'Start quiz',exact:true});assert.ok(await button.evaluate(e=>e.getBoundingClientRect().height>=48));
+  const button=page.getByRole('button',{name:'Start Quiz',exact:true});assert.ok(await button.evaluate(e=>e.getBoundingClientRect().height>=48));
   if([390,1440].includes(width))await capture(page,`level-bridge-${width}`);
   await complete(page,'Advanced',7,width);
  }
@@ -79,14 +82,14 @@ try{
  await timed.getByRole('button',{name:new RegExp('^'+wrong.id+' ')}).click();await timed.getByRole('button',{name:new RegExp('^'+q.correctOptionId+' ')}).click();
  assert.equal(await timed.getByRole('button',{name:new RegExp('^'+q.correctOptionId+' ')}).getAttribute('aria-pressed'),'true');
  assert.equal(await timed.locator('.success-tick,.sample-correct,.is-wrong,#question-explanation').count(),0,'No answer feedback or explanation in Time Attack');
- assert.equal(await timed.getByRole('progressbar',{name:'Questions submitted',exact:true}).getAttribute('aria-valuenow'),'0','Selecting does not submit');
- const meter=timed.getByRole('progressbar',{name:'Time remaining',exact:true}),initial=Number(await meter.getAttribute('aria-valuenow'));assert.ok(initial>170&&initial<=180);
+ assert.equal(await timed.getByRole('progressbar',{name:'Questions Submitted',exact:true}).getAttribute('aria-valuenow'),'0','Selecting does not submit');
+ const meter=timed.getByRole('progressbar',{name:'Time Remaining',exact:true}),initial=Number(await meter.getAttribute('aria-valuenow'));assert.ok(initial>170&&initial<=180);
  await timed.clock.fastForward(60000);assert.ok(Number(await meter.getAttribute('aria-valuenow'))<initial-50);
- await capture(timed,'level-time-attack-390');await timed.getByRole('button',{name:'Submit & next',exact:true}).click();
+ await capture(timed,'level-time-attack-390');await timed.getByRole('button',{name:'Submit & Next',exact:true}).click();
  await timed.getByText('Question 2 of 15',{exact:true}).waitFor();assert.ok(Number(await meter.getAttribute('aria-valuenow'))<initial-50);
  const draft=await current(timed);await timed.getByRole('button',{name:new RegExp('^'+draft.correctOptionId+' ')}).click();
  await timed.clock.fastForward(121000);await timed.waitForURL('**/report');await timed.locator('.report-score').waitFor();
- assert.match(await timed.locator('.report-score').innerText(),/1\s*\/ 15/);assert.match(await timed.locator('.report-stats').innerText(),/Not answered\s*14/);await fits(timed,'timeout report');await capture(timed,'level-timeout-report-390');
+ assert.match(await timed.locator('.report-score').innerText(),/1\s*\/ 15/);assert.match(await timed.locator('.report-stats').innerText(),/Not Answered\s*14/);await fits(timed,'timeout report');await capture(timed,'level-timeout-report-390');
  await begin(timed,'Advanced','time-attack','ko');
  for(let i=0;i<7;i++){
   const item=await current(timed,'ko');await timed.getByRole('button',{name:new RegExp('^'+item.correctOptionId+' ')}).click();

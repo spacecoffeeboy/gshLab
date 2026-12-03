@@ -13,7 +13,7 @@ export function TestBridge(){
  const count=level?Math.min(QUESTION_LIMIT,levelPool(level).length):QUESTION_LIMIT;
  function begin(){if(!level)return;start(level,mode,language);router.push('/test');}
  return <main id="main-content" lang={language} className="bridge-shell">
-  <div className="test-topline"><Link className="text-button" href="/"><Icon name="back"/> {t.home}</Link><span>{t.before}</span></div>
+  <div className="test-topline"><Link className="text-button" href="/"><Icon name="back"/> {t.home}</Link></div>
   <div className="companion-intro"><div><p className="eyebrow">{t.eyebrow}</p><h1>{t.setupTitle}</h1></div><CoreMascot/></div><p className="bridge-description">{t.setupDescription}</p>
   <section className="bridge-group" aria-labelledby="level-label"><h2 id="level-label">01 · {t.levelLabel}</h2><div className="level-choices">{levels.map(value=>{
    const size=Math.min(QUESTION_LIMIT,levelPool(value).length),info=levelText(value,language);

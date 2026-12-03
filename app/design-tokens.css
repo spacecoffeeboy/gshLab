@@ -14,7 +14,8 @@
  --brand-pressed:#213ca8;
  --on-brand:#fff;
  --selection:#262e52;
- --success:var(--foreground);
+ --success:#d4ff39;
+ --answer-wrong:#e54d91;
  --success-surface:var(--surface);
  --error:var(--foreground);
  --error-surface:var(--surface);
