@@ -1,6 +1,6 @@
 'use client';
 import Link from 'next/link';
-import {useEffect,useRef,useState} from 'react';
+import {useEffect,useRef,useState,useMemo} from 'react';
 import {useRouter} from 'next/navigation';
 import {questionById,formatTime,TIME_LIMIT_MS} from '@/lib/quiz-bank';
 import {uiCopy,levelText,modeText,categoryText,positionText,submittedText} from '@/lib/ui-copy';
@@ -10,9 +10,11 @@ import {Icon} from './icon';
 import {SuccessTick} from './success-tick';
 export function LevelTest(){const {run}=useQuizSession();return <LevelTestRun key={run?.id??'no-run'}/>;}
 function LevelTestRun(){
- const {run,report,language,answer,submitTimed,finish,clear}=useQuizSession();
- const [index,setIndex]=useState(0),[expanded,setExpanded]=useState(false),[draft,setDraft]=useState<string|null>(null),[now,setNow]=useState(()=>Date.now());
+ const {run,report,language,answer,submitTimed,finish,clear,questionIndex:index,advanceQuestion}=useQuizSession();
+ const [expanded,setExpanded]=useState(false),[draft,setDraft]=useState<string|null>(null),[now,setNow]=useState(()=>Date.now());
  const heading=useRef<HTMLHeadingElement>(null),router=useRouter(),lang=run?.language??language,t=uiCopy[lang];
+ const questionId=run?.questionIds[index];
+ const question=useMemo(()=>questionId?questionById(questionId,lang):null,[questionId,lang]);
  useEffect(()=>{if(report)router.replace('/report');},[report,router]);
  useEffect(()=>{
   if(!run?.deadlineAt||report)return;
@@ -25,7 +27,7 @@ function LevelTestRun(){
  useEffect(()=>{heading.current?.focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'});},[index]);
  if(!run)return <main id="main-content" lang={lang} className="test-shell empty-run"><p className="eyebrow">{t.testEyebrow}</p><h1>{t.noRunTitle}</h1><p>{t.noRunBody}</p><Link href="/start" className="primary">{t.noRunAction} <Icon name="arrow"/></Link></main>;
  if(report)return <main id="main-content" lang={lang} className="test-shell empty-run"><p role="status">{t.opening}</p><Link className="primary" href="/report">{t.seeResults}</Link></main>;
- const q=questionById(run.questionIds[index],lang),timed=run.mode==='time-attack',choice=run.answers[q.id]?.optionId,selected=timed?draft:choice;
+ const q=question!,timed=run.mode==='time-attack',choice=run.answers[q.id]?.optionId,selected=timed?draft:choice;
  const correct=q.options.find(o=>o.id===q.correctOptionId)!;
  const remaining=run.deadlineAt===null?null:Math.max(0,Math.min(TIME_LIMIT_MS,run.deadlineAt-now)),answered=Object.keys(run.answers).length;
  function pick(id:string){
@@ -38,12 +40,12 @@ function LevelTestRun(){
    if(!draft)return;
    const result=submitTimed(q.id,draft);
    if(result==='completed'||result==='timeout'){router.push('/report');return;}
-   if(result==='recorded'){setDraft(null);setIndex(value=>value+1);}
+   if(result==='recorded'){setDraft(null);advanceQuestion();}
    return;
   }
   if(!choice)return;
   if(index===run!.questionIds.length-1){finish('completed');router.push('/report');}
-  else {setExpanded(false);setIndex(value=>value+1);}
+  else {setExpanded(false);advanceQuestion();}
  }
  const last=index===run.questionIds.length-1;
  return <main id="main-content" lang={lang} className="test-shell level-test-shell">

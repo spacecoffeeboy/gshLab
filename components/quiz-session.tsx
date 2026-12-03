@@ -1,11 +1,12 @@
 'use client';
 import { createContext,useContext,useState,type ReactNode } from 'react';
 import {createRun,recordChoice,makeReport,type Level,type Mode,type Language,type QuizRun,type QuizReport} from '@/lib/quiz-bank';
-type Session={run:QuizRun|null;report:QuizReport|null;language:Language;setLanguage:(language:Language)=>void;start:(level:Level,mode:Mode,language:Language)=>void;answer:(id:string,optionId:string)=>void;submitTimed:(id:string,optionId:string)=>'recorded'|'completed'|'timeout'|null;finish:(reason:'completed'|'timeout')=>void;clear:()=>void};
+type Session={questionIndex:number;advanceQuestion:()=>void;run:QuizRun|null;report:QuizReport|null;language:Language;setLanguage:(language:Language)=>void;start:(level:Level,mode:Mode,language:Language)=>void;answer:(id:string,optionId:string)=>void;submitTimed:(id:string,optionId:string)=>'recorded'|'completed'|'timeout'|null;finish:(reason:'completed'|'timeout')=>void;clear:()=>void};
 const Context=createContext<Session|null>(null);
 export function QuizSessionProvider({children}:{children:ReactNode}){
+ const [questionIndex,setQuestionIndex]=useState(0);
  const [run,setRun]=useState<QuizRun|null>(null),[report,setReport]=useState<QuizReport|null>(null),[language,setLanguage]=useState<Language>('en');
- function start(level:Level,mode:Mode,language:Language){setRun(createRun(level,mode,Date.now(),Math.random,language));setLanguage(language);setReport(null);}
+ function start(level:Level,mode:Mode,language:Language){setRun(createRun(level,mode,Date.now(),Math.random,language));setLanguage(language);setReport(null);setQuestionIndex(0);}
  function answer(id:string,optionId:string){if(report)return;setRun(current=>current?recordChoice(current,id,optionId):null);}
  function submitTimed(id:string,optionId:string){
   if(!run||report||run.mode!=='time-attack')return null;
@@ -16,7 +17,8 @@ export function QuizSessionProvider({children}:{children:ReactNode}){
   return 'recorded';
  }
  function finish(reason:'completed'|'timeout'){if(!run||report)return;setReport(makeReport(run,reason));}
- function clear(){setRun(null);setReport(null);}
- return <Context.Provider value={{run,report,language,setLanguage,start,answer,submitTimed,finish,clear}}>{children}</Context.Provider>;
+ function advanceQuestion(){if(!run||report)return;setQuestionIndex(current=>Math.min(current+1,run.questionIds.length-1));}
+ function clear(){setRun(null);setReport(null);setQuestionIndex(0);}
+ return <Context.Provider value={{questionIndex,advanceQuestion,run,report,language,setLanguage,start,answer,submitTimed,finish,clear}}>{children}</Context.Provider>;
 }
 export function useQuizSession(){const state=useContext(Context);if(!state)throw Error('QuizSessionProvider is missing');return state;}
