@@ -12,7 +12,7 @@ async function capture(page,name){await page.evaluate(()=>document.fonts.ready);
 async function init(page){page.on('pageerror',e=>errors.push(e.message));await page.addInitScript(()=>{for(const key of ['localStorage','sessionStorage'])Object.defineProperty(window,key,{get(){throw Error('No persistence');}});});}
 async function begin(page,label,mode='standard',language='en'){
  await page.goto(base+'/landing-b');await page.getByRole('link',{name:'Start Quiz',exact:true}).click();await page.waitForURL('**/start');
- await page.getByRole('heading',{name:'Find your starting point.',exact:true}).waitFor();
+ await page.getByRole('heading',{name:'Make It Your Quiz',exact:true}).waitFor();
  assert.equal(await page.getByRole('button',{name:'Start Quiz',exact:true}).isDisabled(),true);
  if(language==='ko')await page.getByRole('button',{name:'한국어',exact:true}).click();
  await page.getByRole('button',{name:new RegExp('^'+words[language].levels[label])}).click();
@@ -43,6 +43,7 @@ async function complete(page,label,total,width,language='en'){
    assert.equal(await page.locator('.is-wrong').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(41, 43, 51)','Incorrect state reuses the same grey surface');
    await page.getByRole('button',{name:w.view,exact:true}).click();await page.locator('#question-explanation').waitFor();assert.equal(page.url(),base+'/test');
    assert.ok(await page.evaluate(()=>document.querySelector('#question-explanation').getBoundingClientRect().top>=document.querySelector('.test-question').getBoundingClientRect().bottom));
+   assert.ok(await page.evaluate(()=>document.querySelector('.test-navigation').getBoundingClientRect().top>=document.querySelector('#question-explanation').getBoundingClientRect().bottom),'Next action follows explanation');
    await fits(page,`question ${width}`);if([390,1440].includes(width))await capture(page,`level-question-${width}-${language}`);
   }
   await page.getByRole('button',{name:i===total-1?w.finish:w.next,exact:true}).click();

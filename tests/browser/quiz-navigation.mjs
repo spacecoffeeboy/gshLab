@@ -10,7 +10,7 @@ try{
   await p.getByRole('button',{name:'Start Quiz',exact:true}).click();await p.locator('.test-question').waitFor();
   await p.locator('.option').first().click();await p.getByRole('button',{name:mode==='standard'?'Next Question':'Submit & Next',exact:true}).click();
   const id=await p.locator('.test-question').getAttribute('data-question-id');
-  await p.getByRole('navigation').getByRole('link',{name:'ABOUT'}).click();await p.waitForURL('**/about');await p.goBack();await p.locator('.test-question').waitFor();
+  await p.goBack();await p.waitForURL('**/start');await p.goForward();await p.locator('.test-question').waitFor();
   assert.equal(await p.locator('.test-question').getAttribute('data-question-id'),id,mode+' resumes current question');
   assert.equal(await p.getByRole('progressbar',{name:'Questions Submitted',exact:true}).getAttribute('aria-valuenow'),'1');
   for(let i=1;i<7;i++){
@@ -21,5 +21,5 @@ try{
   await p.locator('.test-question').waitFor();assert.equal(await p.getByRole('progressbar',{name:'Questions Submitted',exact:true}).getAttribute('aria-valuenow'),'0');
   await p.reload();await p.getByRole('heading',{name:'Choose your starting point first.'}).waitFor();await p.close();
  }
- console.log('PASS: Standard and Time Attack preserve question/answers across ABOUT/back, complete report, reset retry and clear on reload.');
+ console.log('PASS: Standard and Time Attack preserve question/answers across browser back/forward, complete report, reset retry and clear on reload.');
 }finally{await browser.close();}
