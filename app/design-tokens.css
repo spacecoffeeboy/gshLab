@@ -23,9 +23,9 @@
  --disabled-text:var(--muted-foreground);
  /* Compatibility for editorial components; new UI uses semantic names. */
  --lime:var(--brand);
- --font-sans:'Roboto','Noto Sans KR',sans-serif;
+ --font-sans:'Bricolage Grotesque Variable','Noto Sans KR',sans-serif;
  --font-display:var(--font-sans);
- --font-mono:'Roboto',sans-serif;
+ --font-mono:var(--font-sans);
  --text-caption:14px;
  --text-small:16px;
  --text-body:18px;

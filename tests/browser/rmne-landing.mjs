@@ -10,6 +10,7 @@ try{
   for(const route of ['/','/landing-b']){
    assert.equal((await page.goto(base+route)).status(),200);
    await page.evaluate(()=>document.fonts.ready);
+   assert.ok(await page.evaluate(()=>[...document.fonts].some(f=>f.family.includes('Bricolage Grotesque Variable')&&f.status==='loaded')),'New font actually loaded');
    await page.getByRole('heading',{level:1,name:'Get a little closer to Korea. One quiz at a time.'}).waitFor();
    assert.equal(await page.locator('h1').count(),1);
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);

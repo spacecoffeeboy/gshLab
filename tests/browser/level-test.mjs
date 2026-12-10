@@ -70,7 +70,7 @@ try{
   assert.equal(await page.locator('.level-choice').count(),3);
   assert.equal(await page.getByText('Before you begin',{exact:true}).count(),0);
   assert.equal(await page.locator('.level-choice').first().evaluate(e=>getComputedStyle(e).borderTopWidth),'0px');
-  assert.equal(await page.locator('h1').evaluate(e=>getComputedStyle(e).fontFamily.includes('Roboto')),true);
+  assert.equal(await page.locator('h1').evaluate(e=>getComputedStyle(e).fontFamily.includes('Bricolage Grotesque Variable')),true);
   assert.equal(await page.locator('body').evaluate(e=>getComputedStyle(e).color),'rgb(244, 242, 237)');
   const button=page.getByRole('button',{name:'Start Quiz',exact:true});assert.ok(await button.evaluate(e=>e.getBoundingClientRect().height>=48));
   if([390,1440].includes(width))await capture(page,`level-bridge-${width}`);

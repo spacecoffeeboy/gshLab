@@ -975,3 +975,8 @@ Time Attack은 제출 전/진행 중 정오답을 공개하지 않는 기존 정
 
 ### 결과
 점수/실제 총 문항 → 선택 난이도·이번 시도·정답률 → 짧은 해석 한 줄 → 해당 난이도 결과임을 설명한다. 중복 장문 해석은 생략한다. Review Answers는 실제 검토 제목으로 스크롤하고 keyboard focus를 전달한다. Try Another Quiz는 새 설정으로 이동한다. 다음에 개인 정오답/미응답/소요 시간, 주제별 결과, 문항별 검토를 배치한다. 전역 순위·저장·다른 사용자 비교를 추가하지 않는다. 하단 반복 CTA/장식 문구는 제거하고 홈 링크·새로고침 기록 소멸 안내만 둔다.
+
+## v0.16 · 영어 폰트 Bricolage Grotesque (2026-12-10)
+사용자가참고한uncut.wtf는현재작업환경의프록시CONNECT403으로열리지않아수록여부/추천목록을검증하지못했다.대체안으로Bricolage Grotesque를선정했다.원제작자ateliertriay/bricolage,Fontsource패키지5.3.1과동봉SIL OFL1.1라이선스확인.무료웹임베딩가능.라이선스는public/fonts/licenses/Bricolage-Grotesque-OFL.txt에보관한다.
+영문 UI는 Bricolage Grotesque Variable, 한글 glyph는 기존 Noto Sans KR을 유지한다. --font-sans/--font-display를공통적용하고숫자라벨도같은계열로정리한다. font-optical-sizing:auto,기본폭100%,본문400/보조500/제목·버튼700.기존크기·행간·색·선택상태는유지하며로고SVG·캐릭터를서체변경으로재작성하지않는다.
+폰트는@fontsource-variable/bricolage-grotesque/standard.css로로컬번들링한다.런타임외부CDN요청없음.실제사용문자에따라Latin/Latin-ext등subset이로딩되고새변수폰트의여러굵기를재사용한다.한글번역·문항·모드동작은변경하지않는다.
