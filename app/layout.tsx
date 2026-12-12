@@ -5,6 +5,7 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteSkipLink } from "@/components/site-chrome";
 export const metadata: Metadata = {
   title: "RMNE- Little Fun to Korea",
+  icons: { shortcut: "/favicon.ico?v=rmne-indigo-1" },
   description:
     "How well do you know Korea? Start with one little question and discover a little more.",
 };

@@ -8,10 +8,11 @@ import {useQuizSession} from './quiz-session';
 import {CoreMascot} from './core-mascot';
 import {Icon} from './icon';
 export function TestBridge(){
+ const [starting,setStarting]=useState(false);
  const [level,setLevel]=useState<Level|null>(null),[mode,setMode]=useState<Mode>('standard');
  const {start,language,setLanguage}=useQuizSession(),router=useRouter(),t=uiCopy[language];
  const count=level?Math.min(QUESTION_LIMIT,levelPool(level).length):QUESTION_LIMIT;
- function begin(){if(!level)return;start(level,mode,language);router.push('/test');}
+ function begin(){if(!level||starting)return;setStarting(true);start(level,mode,language);router.push('/test');}
  return <main id="main-content" lang={language} className="bridge-shell">
   <div className="test-topline"><Link className="text-button" href="/"><Icon name="back"/> {t.home}</Link></div>
   <div className="companion-intro"><div><h1>{t.setupTitle}</h1></div><CoreMascot/></div><p className="bridge-description">{t.setupDescription}</p>
@@ -22,7 +23,7 @@ export function TestBridge(){
   <section className="bridge-group" aria-labelledby="language-label"><h2 id="language-label">{t.languageLabel}</h2><div className="bridge-segments">{(['en','ko'] as const).map(value=><button key={value} lang={value} className={`segment ${language===value?'is-selected':''}`} aria-pressed={language===value} onClick={()=>setLanguage(value)}>{value==='en'?'English':'한국어'}{language===value&&<Icon name="check"/>}</button>)}</div></section>
   <section className="bridge-group" aria-labelledby="mode-label"><h2 id="mode-label">{t.paceLabel}</h2><div className="mode-choices"><button className={`mode-choice ${mode==='standard'?'is-selected':''}`} aria-pressed={mode==='standard'} onClick={()=>setMode('standard')}><strong>{t.standard}</strong><span>{language==='ko'?'해설을 바로 확인해요.':'See Explanations As You Go.'}</span>{mode==='standard'&&<Icon name="check"/>}</button><button className={`mode-choice ${mode==='time-attack'?'is-selected':''}`} aria-pressed={mode==='time-attack'} onClick={()=>setMode('time-attack')}><strong>{t.timed}</strong><span>{language==='ko'?'3분 안에 제출해요.':'3 Minutes. Submit Each Answer.'}</span>{mode==='time-attack'&&<Icon name="check"/>}</button></div></section>
   {mode==='time-attack'&&<p className="bridge-language-note">{language==='ko'?`${TIME_LIMIT_MINUTES}분 후 자동 종료 · 해설은 결과에서 · 미제출은 미응답`:`${TIME_LIMIT_MINUTES} Minutes · Explanations Afterward · Unsubmitted Picks Stay Unanswered`}</p>}
-  <div className="bridge-start"><p role="status">{level?`${levelText(level,language).label} · ${language==='ko'?'한국어':'English'} · ${questionCount(count,language)} · ${modeText(mode,language)}`:t.chooseLevel}</p><button className="primary" disabled={!level} onClick={begin}>{t.start} <Icon name="arrow"/></button></div>
+  <div className="bridge-start"><p role="status">{level?`${levelText(level,language).label} · ${language==='ko'?'한국어':'English'} · ${questionCount(count,language)} · ${modeText(mode,language)}`:t.chooseLevel}</p><button className="primary" disabled={!level||starting} onClick={begin}>{t.start} <Icon name="arrow"/></button></div>
 
   <p className="test-visit-note">{t.reset}</p>
  </main>;

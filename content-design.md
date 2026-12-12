@@ -980,3 +980,15 @@ Time Attack은 제출 전/진행 중 정오답을 공개하지 않는 기존 정
 사용자가참고한uncut.wtf는현재작업환경의프록시CONNECT403으로열리지않아수록여부/추천목록을검증하지못했다.대체안으로Bricolage Grotesque를선정했다.원제작자ateliertriay/bricolage,Fontsource패키지5.3.1과동봉SIL OFL1.1라이선스확인.무료웹임베딩가능.라이선스는public/fonts/licenses/Bricolage-Grotesque-OFL.txt에보관한다.
 영문 UI는 Bricolage Grotesque Variable, 한글 glyph는 기존 Noto Sans KR을 유지한다. --font-sans/--font-display를공통적용하고숫자라벨도같은계열로정리한다. font-optical-sizing:auto,기본폭100%,본문400/보조500/제목·버튼700.기존크기·행간·색·선택상태는유지하며로고SVG·캐릭터를서체변경으로재작성하지않는다.
 폰트는@fontsource-variable/bricolage-grotesque/standard.css로로컬번들링한다.런타임외부CDN요청없음.실제사용문자에따라Latin/Latin-ext등subset이로딩되고새변수폰트의여러굵기를재사용한다.한글번역·문항·모드동작은변경하지않는다.
+
+## v0.16 · Bridge·일반 정답의 경량 모션 (2026-12-12)
+사용자 승인 범위: Bridge 선택 상태·퀴즈 시작 전환, 일반 모드 정답의 국소 컨페티.
+- Bridge: 선택 배경 150ms 전환, 선택 체크 150ms scale .8→1. 기존 인디고 tint·체크·aria-pressed 유지. 캐릭터 자동 시선/반복 움직임 추가 없음.
+- 시작: 라우팅을 지연하지 않고 첫 퀴즈 진입만 180ms opacity/4px 전환. 다음 문제마다 반복하지 않음. 중복 시작 방지.
+- 일반 정답: 선택한 정답 우측에 인디고/라임 조각 10개, 반경 약42px, 600ms 1회. 650ms 후 DOM 제거, 문항 이동 시 즉시 제거. 클릭 차단 없음. 기존 체크·정답 stroke·문구 유지. 오답에서 공개된 정답과 Time Attack에는 컨페티 없음.
+- CSS transform/opacity 중심, canvas/외부 모션 라이브러리/반복 타이머 없음. prefers-reduced-motion은 전환·컨페티 생략, 체크/색/문구 유지.
+
+## v0.16.1 · 모션 가시성·알맹이 마감 (2026-12-12)
+알맹이의 비대칭 여섯 꼭짓점은 유지하며, 각 꼭짓점에서 양쪽 변을4.5 SVG단위씩 이격한 quadratic 곡선으로 살짝 라운드 처리. 히어로·ABOUT·하위 화면의 현행 SVG에 공통 적용. 원화 아카이브는 유지.
+노선의 눈·눈동자 그룹만 중심(320,137) 기준1.25배 확대. 노선 경로·두께·정차역·배치는 유지. 중앙 알맹이 첫 시선 이동은9.2초 주기의4~10% 구간으로 앞당김. offscreen/탭 비활성 pause와 reduced-motion 정지는 유지.
+정답 컨페티는10개·700ms, 최대 수평48px/수직36px 범위로 가독성 보완,750ms 후 제거. Bridge 모션 범위는 v0.16 유지. 데스크톱 작업본에서 기존 시선모션 실행 확인; 배포 환경 원인은 별도 확인 필요.

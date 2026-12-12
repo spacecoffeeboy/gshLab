@@ -1486,3 +1486,21 @@ footer { font-size:14px; line-height:20px; padding-block:24px; }
 }
 /* Keep the short return action intact when wider Latin glyphs wrap metadata. */
 .test-topline .text-button{flex-shrink:0;white-space:nowrap}
+
+/* Scoped setup/answer motion: brief, local, and never delays navigation. */
+.bridge-shell :is(.level-choice,.mode-choice,.segment){transition:background-color 150ms ease-out,color 150ms ease-out}
+.bridge-shell :is(.level-choice.is-selected .level-choice-title,.mode-choice.is-selected,.segment.is-selected)>.icon,
+.bridge-shell .level-choice.is-selected .level-choice-title .icon{animation:setup-check-in 150ms ease-out both}
+@keyframes setup-check-in{from{transform:scale(.8);opacity:0}to{transform:scale(1);opacity:1}}
+.quiz-entry{animation:quiz-entry-in 180ms ease-out both}
+@keyframes quiz-entry-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.test-question .option{position:relative}
+.answer-confetti{position:absolute;right:32px;top:50%;width:0;height:0;pointer-events:none}
+.answer-confetti i{position:absolute;width:6px;height:9px;border-radius:1px;background:var(--success);animation:answer-confetti-out 700ms ease-out both}
+.answer-confetti i:nth-child(even){background:var(--brand);width:6px;height:6px}
+@keyframes answer-confetti-out{0%{opacity:0;transform:translate(0,0) rotate(0) scale(.6)}12%{opacity:1}100%{opacity:0;transform:translate(var(--confetti-x),var(--confetti-y)) rotate(var(--confetti-turn)) scale(.85)}}
+@media(prefers-reduced-motion:reduce){
+ .bridge-shell :is(.level-choice,.mode-choice,.segment){transition:none}
+ .bridge-shell .icon,.quiz-entry{animation:none!important}
+ .answer-confetti{display:none}
+}
