@@ -1504,3 +1504,24 @@ footer { font-size:14px; line-height:20px; padding-block:24px; }
  .bridge-shell .icon,.quiz-entry{animation:none!important}
  .answer-confetti{display:none}
 }
+
+/* One-shot entrance rhythm. Content stays visible and usable during the delay. */
+.bridge-shell .level-choices>.level-choice,
+.report-shell .report-stats>div{
+ animation:subtle-stagger-in 180ms ease-out var(--entrance-delay,0ms) both;
+}
+.bridge-shell .level-choices>.level-choice:nth-child(2){--entrance-delay:45ms}
+.bridge-shell .level-choices>.level-choice:nth-child(3){--entrance-delay:90ms}
+.report-shell .report-stats>div:nth-child(2){--entrance-delay:35ms}
+.report-shell .report-stats>div:nth-child(3){--entrance-delay:70ms}
+.report-shell .report-stats>div:nth-child(4){--entrance-delay:105ms}
+@keyframes subtle-stagger-in{
+ from{opacity:.8;transform:translateY(4px)}
+ to{opacity:1;transform:translateY(0)}
+}
+/* Keep keyboard selection stationary as soon as focus enters the group. */
+.bridge-shell .level-choices:focus-within>.level-choice{animation:none}
+@media(prefers-reduced-motion:reduce){
+ .bridge-shell .level-choices>.level-choice,
+ .report-shell .report-stats>div{animation:none!important}
+}
