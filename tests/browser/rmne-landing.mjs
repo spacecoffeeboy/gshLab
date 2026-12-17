@@ -5,7 +5,7 @@ const base=process.env.BROWSER_BASE_URL||'http://localhost:3052';
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',args:['--no-sandbox']});
 await mkdir('test-results',{recursive:true});
 try{
- for(const width of [320,390,768,1024,1440]){
+ for(const width of [320,390,767,768,1024,1440]){
   const page=await browser.newPage({viewport:{width,height:900}});
   for(const route of ['/','/landing-b']){
    assert.equal((await page.goto(base+route)).status(),200);
@@ -50,5 +50,5 @@ try{
  await page.keyboard.press('Enter');await page.waitForURL('**/start');
  await page.goto(base+'/');await page.locator('main').evaluate(el=>el.style.zoom='2');
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
- console.log('PASS: both landing URLs, five widths, artwork separation, no birds, keyboard CTA, home/start navigation, 200% zoom.');
+ console.log('PASS: both landing URLs, six widths, artwork separation, no birds, keyboard CTA, home/start navigation, 200% zoom.');
 }finally{await browser.close();}

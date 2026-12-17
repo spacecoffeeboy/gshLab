@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 const bank=JSON.parse(await readFile(new URL('../../content/quiz-bank.json',import.meta.url),'utf8')).questions;
 const base=process.env.BROWSER_BASE_URL||'http://localhost:3040';
-const browser=await chromium.launch({executablePath:'/usr/bin/chromium',args:['--no-sandbox']});
+const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',args:['--no-sandbox']});
 try{
  for(const width of [390,1440]){
   const page=await browser.newPage({viewport:{width,height:900}});const errors=[];page.on('pageerror',e=>errors.push(e.message));
@@ -16,7 +16,12 @@ try{
   await page.getByRole('button',{name:/^Advanced/}).focus();
   assert.ok(await page.locator('.level-choice').evaluateAll(els=>els.every(e=>getComputedStyle(e).animationName==='none')));
   await page.keyboard.press('Enter');assert.equal(await start.isEnabled(),true);
-  await page.getByRole('button',{name:'한국어',exact:true}).click();await page.getByRole('button',{name:'English',exact:true}).click();
+  await page.getByRole('button',{name:'한국어',exact:true}).click();
+  assert.ok(await page.locator('.level-choice').evaluateAll(els=>els.every(e=>getComputedStyle(e).animationName==='none')),'Language change must not restart cancelled entrance animation');
+  await page.getByRole('button',{name:'English',exact:true}).click();
+  await page.getByRole('button',{name:/^Time Attack/}).click();
+  assert.ok(await page.locator('.level-choice').evaluateAll(els=>els.every(e=>getComputedStyle(e).animationName==='none')),'Mode change must not restart entrance animation');
+  await page.getByRole('button',{name:/^No Time Limit/}).click();
   await start.click();await page.waitForURL('**/test');
   for(let i=0;i<7;i++){
    const id=await page.locator('.test-question').getAttribute('data-question-id'),q=bank.find(q=>q.id===id);
