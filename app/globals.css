@@ -1519,8 +1519,9 @@ footer { font-size:14px; line-height:20px; padding-block:24px; }
  from{opacity:.8;transform:translateY(4px)}
  to{opacity:1;transform:translateY(0)}
 }
-/* Keep keyboard selection stationary as soon as focus enters the group. */
-.bridge-shell .level-choices:focus-within>.level-choice{animation:none}
+/* Keep selection stationary on focus/pointer interaction and for the rest of this entry. */
+.bridge-shell .level-choices:focus-within>.level-choice,
+.bridge-shell .level-choices[data-entrance-cancelled=true]>.level-choice{animation:none}
 @media(prefers-reduced-motion:reduce){
  .bridge-shell .level-choices>.level-choice,
  .report-shell .report-stats>div{animation:none!important}

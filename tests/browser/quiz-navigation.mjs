@@ -30,9 +30,33 @@ try{
   assert.equal(await p.locator('main').getAttribute('lang'),'en');
   assert.equal(await p.getByRole('banner').getAttribute('lang'),'en','Report chrome follows the completed attempt');
   assert.equal(await p.locator('.skip-link').getAttribute('lang'),'en');
-  await p.getByRole('link',{name:'Try Another Quiz',exact:true}).click();await p.getByRole('button',{name:'English',exact:true}).click();await p.getByRole('button',{name:/^Advanced/}).click();await p.getByRole('button',{name:'Start Quiz',exact:true}).click();
+  await p.getByRole('link',{name:'Try Another Quiz',exact:true}).click();
+  await p.getByRole('button',{name:'한국어',exact:true}).waitFor();
+  assert.equal(await p.locator('main').getAttribute('lang'),'ko','The next-attempt language preference is preserved on setup');
+  await p.getByRole('button',{name:'English',exact:true}).click();await p.getByRole('button',{name:/^Advanced/}).click();await p.getByRole('button',{name:'Start Quiz',exact:true}).click();
   await p.locator('.test-question').waitFor();assert.equal(await p.getByRole('progressbar',{name:'Questions Submitted',exact:true}).getAttribute('aria-valuenow'),'0');
   await p.reload();await p.getByRole('heading',{name:'Choose your starting point first.'}).waitFor();await p.close();
  }
- console.log('PASS: Standard and Time Attack preserve question/answers and attempt language across browser back/forward, complete report, reset retry and clear on reload.');
+ // Exercise the real deadline while the same attempt is temporarily off the quiz route.
+ const timed=await browser.newPage({viewport:{width:390,height:844}});
+ await timed.clock.install();
+ await timed.goto(base+'/start');
+ await timed.getByRole('button',{name:/^Advanced/}).click();
+ await timed.getByRole('button',{name:/^Time Attack/}).click();
+ await timed.getByRole('button',{name:'Start Quiz',exact:true}).click();
+ await timed.locator('.test-question').waitFor();
+ const firstId=await timed.locator('.test-question').getAttribute('data-question-id');
+ await timed.locator('.option').first().click();
+ await timed.getByRole('button',{name:'Submit & Next',exact:true}).dblclick();
+ await timed.getByText('Question 2 of 7',{exact:true}).waitFor();
+ assert.notEqual(await timed.locator('.test-question').getAttribute('data-question-id'),firstId);
+ assert.equal(await timed.getByRole('progressbar',{name:'Questions Submitted',exact:true}).getAttribute('aria-valuenow'),'1','Rapid submit cannot record or skip a second question');
+ await timed.locator('.option').first().click();
+ await timed.goBack();await timed.waitForURL('**/start');
+ await timed.clock.fastForward(181000);
+ await timed.goForward();await timed.waitForURL('**/report');await timed.locator('.report-stats').waitFor();
+ assert.match(await timed.locator('.report-stats').innerText(),/Not Answered\s*6/,'Off-route expiry preserves submitted answer and excludes draft');
+ assert.equal(await timed.locator('.report-review-item').count(),7);
+ await timed.close();
+ console.log('PASS: Standard and Time Attack preserve question/answers and attempt language across browser back/forward, complete report, reset retry and clear on reload; rapid submit and off-route expiry.');
 }finally{await browser.close();}
