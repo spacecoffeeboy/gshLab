@@ -1,0 +1,49 @@
+name: UI regression QA
+
+on:
+  push:
+    branches:
+      - qa/ui-regression
+
+permissions:
+  contents: read
+
+jobs:
+  browser-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - run: npx --no-install playwright-core install --with-deps chromium
+      - name: Browser regression suites
+        shell: bash
+        run: |
+          export BROWSER_BASE_URL=http://localhost:3000
+          export CHROMIUM_PATH="$(node --input-type=module -e 'import {chromium} from "playwright-core"; console.log(chromium.executablePath())')"
+          npm run start -- --port 3000 > /tmp/gshlab-qa-server.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for n in $(seq 1 60); do
+            if curl -fsS "$BROWSER_BASE_URL/start" > /dev/null; then break; fi
+            sleep 1
+          done
+          if ! curl -fsS "$BROWSER_BASE_URL/start" > /dev/null; then
+            cat /tmp/gshlab-qa-server.log
+            exit 1
+          fi
+          npm run test:browser
+      - name: Upload browser screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qa-browser-screenshots
+          path: test-results/
+          if-no-files-found: ignore

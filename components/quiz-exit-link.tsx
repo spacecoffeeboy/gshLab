@@ -2,10 +2,10 @@
 import Link from 'next/link';
 import {usePathname,useRouter} from 'next/navigation';
 import {useEffect,useId,useRef,type ReactNode} from 'react';
-import {useQuizSession} from './quiz-session';
+import {languageForPath,useQuizSession} from './quiz-session';
 /** Confirm only navigation that explicitly discards an active attempt. */
 export function QuizExitLink({href,children,className,ariaLabel}:{href:'/'|'/start';children:ReactNode;className?:string;ariaLabel?:string}){
- const {run,report,language,clear}=useQuizSession(),pathname=usePathname(),router=useRouter(),dialog=useRef<HTMLDialogElement>(null),id=useId();
+ const session=useQuizSession(),{run,report,clear}=session,pathname=usePathname(),language=languageForPath(pathname,session),router=useRouter(),dialog=useRef<HTMLDialogElement>(null),id=useId();
  const ko=language==='ko';
  useEffect(()=>{dialog.current?.close();},[pathname,report]);
  function leave(){dialog.current?.close();clear();router.push(href);}

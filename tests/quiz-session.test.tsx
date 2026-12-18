@@ -2,8 +2,8 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {JSDOM} from 'jsdom';
 import {createElement} from 'react';
-import {QuizSessionProvider,useQuizSession} from '../components/quiz-session';
-import {questionById,TIME_LIMIT_MS} from '../lib/quiz-bank';
+import {QuizSessionProvider,languageForPath,useQuizSession} from '../components/quiz-session';
+import {createRun,makeReport,questionById,TIME_LIMIT_MS} from '../lib/quiz-bank';
 const dom=new JSDOM('<!doctype html><html><body></body></html>',{url:'http://localhost'});
 Object.assign(globalThis,{window:dom.window,self:dom.window,document:dom.window.document,HTMLElement:dom.window.HTMLElement});
 function Probe(){
@@ -34,4 +34,18 @@ test('submission at the deadline ends the quiz without recording that choice',as
   const state=JSON.parse(view.getByRole('status').textContent!);
   assert.equal(state.report.reason,'timeout');assert.equal(state.report.correct,1);assert.equal(state.report.unanswered,6);assert.equal(Object.keys(state.run.answers).length,1);
  }finally{Date.now=now;cleanup();}
+});
+
+test('attempt language takes precedence on quiz/report routes, but setup keeps the next-attempt preference',()=>{
+ for(const [attemptLanguage,language] of [['en','ko'],['ko','en']] as const){
+  const run=createRun('advanced','time-attack',1000,()=>.5,attemptLanguage);
+  const report=makeReport(run,'timeout',1000+TIME_LIMIT_MS);
+  const active={run,report:null,language};
+  assert.equal(languageForPath('/test',active),attemptLanguage);
+  assert.equal(languageForPath('/start',active),language);
+  assert.equal(languageForPath('/about',active),language);
+  assert.equal(languageForPath('/report',{run,report,language}),attemptLanguage);
+  assert.equal(languageForPath('/report',{run:null,report:null,language}),language);
+  assert.equal(languageForPath('/test',{run:null,report:null,language}),language);
+ }
 });

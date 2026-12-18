@@ -39,7 +39,7 @@ npm run build
 BROWSER_BASE_URL=http://localhost:3002 npm run test:browser
 ```
 
-The browser suite is `tests/browser/level-test.mjs`. Override `CHROMIUM_PATH` if Chromium is elsewhere. It covers six widths, all three selected-level pools, immediate checks/inline explanations, result interpretation, 3-minute time expiry and shrinking remaining-time bar, restart, empty reports, keyboard navigation and storage-free operation. Screenshots go to ignored `test-results/`.
+The browser command runs all eight current public-route suites, including navigation, exit, quiz motion, stagger, landing, hero eyes and About. To execute only the original core quiz suite, use `npm run test:browser:core`. Override `CHROMIUM_PATH` if Chromium is elsewhere. Historical discovery-feed/preview scripts are not part of the current runner. The core suite covers six widths, all three selected-level pools, immediate checks/inline explanations, result interpretation, 3-minute time expiry and shrinking remaining-time bar, restart, empty reports, keyboard navigation and storage-free operation. Screenshots go to ignored `test-results/`.
 
 `brand.md` and `content-design.md` are the current UI contract. Shared tokens are in `app/design-tokens.css`; application decisions are in `docs/UI_SYSTEM_APPLICATION.md`. `DESIGN.md` and `docs/DESIGN_PRINCIPLES.md` retain historical rationale.
 
