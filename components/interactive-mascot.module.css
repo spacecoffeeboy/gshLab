@@ -1,0 +1,7 @@
+.art{display:block;flex-shrink:0;overflow:visible;pointer-events:none;--eye-x:4px;--eye-y:0px}
+.pupil{transform:translate(var(--eye-x),var(--eye-y));transition:transform 220ms ease-out}
+.eyes{transform-origin:57.8px 48px}
+.art[data-eye-state=blink][data-motion-active=true] .eyes{animation:gentle-blink 160ms ease-in-out both}
+@keyframes gentle-blink{0%,100%{transform:scaleY(1)}45%,55%{transform:scaleY(.08)}}
+.art[data-motion-active=false] .pupil{transform:translate(4px,0);transition:none}
+@media(prefers-reduced-motion:reduce){.art .pupil{transform:translate(4px,0);transition:none}.art .eyes{animation:none!important;transform:none}}

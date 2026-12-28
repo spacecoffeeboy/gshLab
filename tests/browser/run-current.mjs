@@ -3,7 +3,7 @@ import {mkdirSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 
 // Only current public routes. Historical discovery-feed/preview scripts remain untouched.
-const suites=["quiz-navigation.mjs","quiz-exit.mjs","quiz-motion.mjs","stagger.mjs","level-test.mjs","rmne-landing.mjs","hero-eyes.mjs","about.mjs"];
+const suites=["quiz-navigation.mjs","quiz-exit.mjs","quiz-motion.mjs","mascot-eyes.mjs","stagger.mjs","level-test.mjs","rmne-landing.mjs","hero-eyes.mjs","about.mjs"];
 const base=process.env.BROWSER_BASE_URL||'http://localhost:3000';
 mkdirSync('test-results',{recursive:true});
 const failures=[];

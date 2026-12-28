@@ -16,7 +16,7 @@ export function TestBridge(){
  function begin(){if(!level||starting)return;setStarting(true);start(level,mode,language);router.push('/test');}
  return <main id="main-content" lang={language} className="bridge-shell">
   <div className="test-topline"><Link className="text-button" href="/"><Icon name="back"/> {t.home}</Link></div>
-  <div className="companion-intro"><div><h1>{t.setupTitle}</h1></div><CoreMascot/></div><p className="bridge-description">{t.setupDescription}</p>
+  <div className="companion-intro"><div><h1>{t.setupTitle}</h1></div><CoreMascot interactive/></div><p className="bridge-description">{t.setupDescription}</p>
   <section className="bridge-group" aria-labelledby="level-label"><h2 id="level-label">{t.levelLabel}</h2><div className="level-choices" data-entrance-cancelled={levelEntranceCancelled} onFocusCapture={()=>setLevelEntranceCancelled(true)} onPointerDownCapture={()=>setLevelEntranceCancelled(true)}>{levels.map(value=>{
    const size=Math.min(QUESTION_LIMIT,levelPool(value).length),info=levelText(value,language);
    return <button key={value} className={`level-choice ${level===value?'is-selected':''}`} aria-pressed={level===value} onClick={()=>setLevel(value)}><span className="level-choice-title">{info.label}<span aria-hidden="true"><Icon name={level===value?'check':'arrow'}/></span></span><span className="level-choice-meta"><span>{info.description}</span><small>{questionCount(size,language)}</small></span></button>;
