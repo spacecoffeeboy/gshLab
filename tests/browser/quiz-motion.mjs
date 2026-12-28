@@ -13,7 +13,8 @@ try{
    await page.goto(base+'/start');
    await page.getByRole('button',{name:/^Advanced/}).click();
    assert.equal(await page.locator('.level-choice.is-selected').getAttribute('aria-pressed'),'true');
-   assert.equal(await page.locator('.level-choice').first().evaluate(e=>getComputedStyle(e).transitionDuration),reduced?'0s':'0.15s, 0.15s');
+   const transition=await page.locator('.level-choice').first().evaluate(e=>{const s=getComputedStyle(e);return {properties:s.transitionProperty.split(', '),durations:s.transitionDuration.split(', ')};});
+   if(reduced)assert.equal(transition.durations[0],'0s');else assert.equal(transition.durations[transition.properties.indexOf('background-color')],'0.15s');
    if(timed)await page.getByRole('button',{name:/^Time Attack/}).click();
    await page.getByRole('button',{name:'Start Quiz',exact:true}).click();await page.waitForURL('**/test');await page.locator('.test-question').waitFor();
    assert.equal(await page.locator('.quiz-entry').evaluate(e=>getComputedStyle(e).animationName),reduced?'none':'quiz-entry-in');

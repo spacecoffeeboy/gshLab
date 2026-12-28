@@ -1526,3 +1526,21 @@ footer { font-size:14px; line-height:20px; padding-block:24px; }
  .bridge-shell .level-choices>.level-choice,
  .report-shell .report-stats>div{animation:none!important}
 }
+
+/* Press feedback uses individual scale, leaving entrance translate animations intact. */
+body:has(.bridge-shell,.level-test-shell) button{position:relative;scale:1;transform-origin:center}
+body:has(.bridge-shell,.level-test-shell) button:not(:disabled){
+ transition:scale 120ms ease-out,background-color 150ms ease-out,color 150ms ease-out,border-color 150ms ease-out;
+}
+body:has(.bridge-shell,.level-test-shell) button:disabled{transition:scale 120ms ease-out}
+body:has(.bridge-shell,.level-test-shell) button:not(:disabled):is(:active,[data-press-held=true]){
+ scale:.96;
+ transition:scale 80ms ease-out,background-color 150ms ease-out,color 150ms ease-out,border-color 150ms ease-out;
+}
+/* A stable transparent hit surface preserves edge clicks through press/release. */
+body:has(.bridge-shell,.level-test-shell) button::after{content:"";position:absolute;inset:0}
+body:has(.bridge-shell,.level-test-shell) button:not(:disabled):is(:active,[data-press-held=true])::after{inset:-2.084%}
+@media(prefers-reduced-motion:reduce){
+ body:has(.bridge-shell,.level-test-shell) button{scale:1!important}
+ body:has(.bridge-shell,.level-test-shell) button:is(:active,[data-press-held=true])::after{inset:0}
+}

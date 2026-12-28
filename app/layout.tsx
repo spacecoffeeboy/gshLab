@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ButtonPressFeedback } from "@/components/button-press-feedback";
 import "./globals.css";
 import { QuizSessionProvider } from "@/components/quiz-session";
 import { SiteHeader } from "@/components/site-header";
@@ -14,6 +15,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     <html lang="en">
       <body>
         <QuizSessionProvider>
+          <ButtonPressFeedback />
           <SiteSkipLink />
           <SiteHeader />
           {children}
