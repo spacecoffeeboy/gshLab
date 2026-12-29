@@ -1487,6 +1487,11 @@ footer { font-size:14px; line-height:20px; padding-block:24px; }
 /* Keep the short return action intact when wider Latin glyphs wrap metadata. */
 .test-topline .text-button{flex-shrink:0;white-space:nowrap}
 
+/* Keep narrow setup cards readable without reducing text or touch targets. */
+.companion-intro h1{text-wrap:balance}
+.level-choice .level-choice-meta{flex-wrap:wrap;row-gap:4px}
+@media(max-width:359px){.bridge-shell .mode-choices{grid-template-columns:1fr}}
+
 /* Scoped setup/answer motion: brief, local, and never delays navigation. */
 .bridge-shell :is(.level-choice,.mode-choice,.segment){transition:background-color 150ms ease-out,color 150ms ease-out}
 .bridge-shell :is(.level-choice.is-selected .level-choice-title,.mode-choice.is-selected,.segment.is-selected)>.icon,
