@@ -8,7 +8,7 @@ try{
  for(const width of [390,1440]){
   const page=await browser.newPage({viewport:{width,height:900}});const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto(base+'/start');
-  const start=page.getByRole('button',{name:'Start Quiz',exact:true});assert.equal(await start.isDisabled(),true);
+  const start=page.getByRole('button',{name:'Start Quiz',exact:true});assert.equal(await start.isDisabled(),false);assert.equal(await start.getAttribute('data-requires-selection'),'true');
   const steps=await page.locator('.level-choice').evaluateAll(els=>els.map(e=>{const a=e.getAnimations().find(a=>a.animationName==='subtle-stagger-in');return {delay:a?.effect.getTiming().delay,duration:a?.effect.getTiming().duration,enabled:!e.disabled};}));
   assert.deepEqual(steps.map(s=>s.delay),[0,45,90]);assert.ok(steps.every(s=>s.enabled&&s.duration===180));
   // Freeze the entry at its start: all options must still be visible and clickable.

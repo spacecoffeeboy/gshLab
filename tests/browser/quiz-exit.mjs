@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 const base=process.env.BROWSER_BASE_URL||'http://localhost:3065';
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',args:['--no-sandbox']});
 try{
- const page=await browser.newPage({viewport:{width:390,height:844}});await page.clock.install();
+ const page=await browser.newPage({viewport:{width:390,height:844},userAgent:'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Version/18.0 Mobile/15E148 Safari/604.1'});await page.clock.install();
  async function begin(timed=false,ko=false){
   await page.goto(base+'/start');
   if(ko)await page.getByRole('button',{name:'한국어',exact:true}).click();
@@ -12,9 +12,9 @@ try{
   await page.getByRole('button',{name:ko?'퀴즈 시작':'Start Quiz',exact:true}).click();await page.locator('.test-question').waitFor();
  }
  await begin();
- assert.equal(await page.getByRole('navigation').getByRole('link',{name:'ABOUT'}).count(),0);
+ assert.equal(await page.getByRole('banner').getByRole('navigation').count(),0,'No redundant exit navigation during quiz');
  await page.locator('.option').first().click();const id=await page.locator('.test-question').getAttribute('data-question-id');
- await page.getByRole('navigation').getByRole('link',{name:'Exit Quiz',exact:true}).click();
+ await page.getByRole('link',{name:'Quiz Settings',exact:true}).click();
  let dialog=page.getByRole('dialog');await dialog.waitFor();
  assert.equal(await dialog.getByRole('button',{name:'Keep Playing'}).evaluate(el=>el===document.activeElement),true);
  await page.keyboard.press('Escape');assert.equal(await dialog.isVisible(),false);
@@ -29,8 +29,8 @@ try{
  assert.equal(await page.getByRole('dialog').count(),0,'Timeout closes exit dialog');
  await page.getByRole('link',{name:'Review Answers',exact:true}).click();assert.equal(await page.locator('#review-title').evaluate(el=>el===document.activeElement),true);
  await begin(false,true);
- await page.getByRole('navigation').getByRole('link',{name:'퀴즈 나가기',exact:true}).click();await page.getByRole('dialog').waitFor();
+ await page.getByRole('link',{name:'퀴즈 설정',exact:true}).click();await page.getByRole('dialog').waitFor();
  await page.getByRole('dialog').getByRole('button',{name:'계속 풀기'}).click();await page.locator('.test-question').waitFor();
  assert.equal(await page.getByRole('dialog').count(),0);
- console.log('PASS: guarded exit from nav/settings/logo, focused cancel/Escape, answer retention, confirmed reset, deadline during dialog, review focus, Korean controls.');
+ console.log('PASS: guarded exit from icon-only settings/logo, focused cancel/Escape, answer retention, confirmed reset, deadline during dialog, review focus, Korean controls.');
 }finally{await browser.close();}

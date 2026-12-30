@@ -1454,7 +1454,7 @@ footer { font-size:14px; line-height:20px; padding-block:24px; }
 @media(max-width:767px){.companion-intro{grid-template-columns:minmax(0,1fr) 72px;gap:16px}.companion-intro h1{font-size:30px;line-height:38px}.core-mascot{width:72px;height:72px}.report-heading{gap:16px}.quiz-companion .core-mascot{width:56px;height:56px}}
 
 /* Refined hierarchy: same palette and art, less copy and predictable actions. */
-.primary,.secondary{min-height:52px;border-radius:16px}
+.primary,.secondary{min-height:52px;border-radius:var(--radius-action)}
 .companion-intro{grid-template-columns:minmax(0,1fr) 80px;gap:24px;margin-bottom:16px}
 .core-mascot{width:80px;height:80px}
 .report-heading .core-mascot{width:80px;height:80px}
@@ -1549,3 +1549,27 @@ body:has(.bridge-shell,.level-test-shell) button:not(:disabled):is(:active,[data
  body:has(.bridge-shell,.level-test-shell) button{scale:1!important}
  body:has(.bridge-shell,.level-test-shell) button:is(:active,[data-press-held=true])::after{inset:0}
 }
+
+/* Selection-required actions remain clickable for guidance, while their handlers block progress. */
+.primary[data-requires-selection=true]:not(:disabled){background:var(--disabled-surface);color:var(--disabled-text)}
+.bridge-start .selection-required-message,.test-hint.selection-required-message{color:var(--validation)}
+
+/* Quiz return control and attempt settings each own a row. */
+.quiz-topline{margin-bottom:8px}
+.quiz-topline .quiz-back{width:48px;height:48px;justify-content:center;padding:0;text-decoration:none;border-radius:8px}
+.quiz-configuration{margin:0 0 16px;color:var(--muted-foreground);font-size:14px;line-height:20px}
+@media(max-width:1199px){
+ .quiz-topline:not([data-ios=true]){display:contents}
+ .quiz-topline:not([data-ios=true]) .quiz-back{display:none}
+}
+
+/* Related text stays close; the existing 32px section boundary remains distinct. */
+.bridge-shell .companion-intro{margin-bottom:0;align-items:end;row-gap:var(--space-2)}
+.bridge-shell .companion-intro h1{margin:0}
+.bridge-shell .bridge-description{grid-column:1/-1}
+.bridge-shell .bridge-group h2{margin-bottom:var(--space-3)}
+.bridge-shell .mode-choice{gap:var(--space-1)}
+.level-test-shell .quiz-companion,.level-test-shell .test-progress-label{margin-bottom:var(--space-2)}
+.level-test-shell .test-question .eyebrow{margin-bottom:var(--space-2)}
+.level-test-shell .test-question h1{line-height:36px}
+@media(max-width:767px){.level-test-shell .test-question h1{line-height:32px}}

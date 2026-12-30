@@ -4,7 +4,7 @@ const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'
 const base=process.env.BROWSER_BASE_URL||'http://localhost:3064';
 try{
  for(const mode of ['standard','time-attack']){
-  const p=await browser.newPage({viewport:{width:390,height:844}});
+  const p=await browser.newPage({viewport:{width:390,height:844},userAgent:'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Version/18.0 Mobile/15E148 Safari/604.1'});
   await p.goto(base+'/start');await p.getByRole('button',{name:/^Advanced/}).click();
   if(mode==='time-attack')await p.getByRole('button',{name:/^Time Attack/}).click();
   await p.getByRole('button',{name:'Start Quiz',exact:true}).click();await p.locator('.test-question').waitFor();
@@ -17,7 +17,7 @@ try{
   assert.equal(await p.locator('main').getAttribute('lang'),'en','Resumed attempt keeps its original language');
   assert.equal(await p.getByRole('banner').getAttribute('lang'),'en','Header follows the resumed attempt');
   assert.equal(await p.locator('.skip-link').getAttribute('lang'),'en','Skip link follows the resumed attempt');
-  await p.getByRole('navigation').getByRole('link',{name:'Exit Quiz',exact:true}).click();
+  await p.getByRole('link',{name:'Quiz Settings',exact:true}).click();
   await p.getByRole('dialog').waitFor();
   assert.equal(await p.getByRole('dialog').getAttribute('lang'),'en','Exit dialog follows the resumed attempt');
   await p.getByRole('button',{name:'Keep Playing',exact:true}).click();
@@ -38,7 +38,7 @@ try{
   await p.reload();await p.getByRole('heading',{name:'Choose your starting point first.'}).waitFor();await p.close();
  }
  // Exercise the real deadline while the same attempt is temporarily off the quiz route.
- const timed=await browser.newPage({viewport:{width:390,height:844}});
+ const timed=await browser.newPage({viewport:{width:390,height:844},userAgent:'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Version/18.0 Mobile/15E148 Safari/604.1'});
  await timed.clock.install();
  await timed.goto(base+'/start');
  await timed.getByRole('button',{name:/^Advanced/}).click();

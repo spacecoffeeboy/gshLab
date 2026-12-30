@@ -7,7 +7,7 @@ async function scale(page,selector,value){await page.waitForFunction(({selector,
 try{
  for(const width of [390,1440]){
   const p=await b.newPage({viewport:{width,height:900}});p.on('pageerror',e=>errors.push(e.message));
-  await p.goto(base+'/start');const start=p.getByRole('button',{name:'Start Quiz',exact:true});assert.equal(await start.isDisabled(),true);
+  await p.goto(base+'/start');const start=p.getByRole('button',{name:'Start Quiz',exact:true});assert.equal(await start.isDisabled(),false);assert.equal(await start.getAttribute('data-requires-selection'),'true');
   const option=p.locator('.level-choice').first();await option.focus();const before=await option.boundingBox();
   await p.mouse.move(before.x+before.width/2,before.y+before.height/2);await p.mouse.down();await scale(p,'.level-choice',.96);
   assert.equal(await option.getAttribute('aria-pressed'),'false','Pointer down does not select');

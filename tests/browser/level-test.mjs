@@ -13,7 +13,7 @@ async function init(page){page.on('pageerror',e=>errors.push(e.message));await p
 async function begin(page,label,mode='standard',language='en'){
  await page.goto(base+'/landing-b');await page.getByRole('link',{name:'Start Quiz',exact:true}).click();await page.waitForURL('**/start');
  await page.getByRole('heading',{name:'Make It Your Quiz',exact:true}).waitFor();
- assert.equal(await page.getByRole('button',{name:'Start Quiz',exact:true}).isDisabled(),true);
+ assert.equal(await page.getByRole('button',{name:'Start Quiz',exact:true}).getAttribute('data-requires-selection'),'true');
  if(language==='ko')await page.getByRole('button',{name:'한국어',exact:true}).click();
  await page.getByRole('button',{name:new RegExp('^'+words[language].levels[label])}).click();
  if(mode==='time-attack')await page.getByRole('button',{name:new RegExp('^'+words[language].timed)}).click();
@@ -59,7 +59,7 @@ async function complete(page,label,total,width,language='en'){
  }
  await page.getByRole('link',{name:w.retry,exact:true}).click();await page.waitForURL('**/start');
  await page.getByRole('button',{name:new RegExp('^'+w.levels.Advanced)}).click();await page.getByRole('button',{name:w.start,exact:true}).click();await page.waitForURL('**/test');
- assert.equal(await page.getByRole('button',{name:w.next,exact:true}).isDisabled(),true,'New attempt resets answer state');
+ assert.equal(await page.getByRole('button',{name:w.next,exact:true}).getAttribute('data-requires-selection'),'true','New attempt resets answer state');
  await page.reload();await page.getByRole('heading',{name:'Choose your starting point first.'}).waitFor();
  await page.goto(base+'/report');await page.getByRole('heading',{name:'A little discovery starts with a quiz.'}).waitFor();
 }
