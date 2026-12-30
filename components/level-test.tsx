@@ -33,6 +33,7 @@ function LevelTestRun(){
  if(report)return <main id="main-content" lang={lang} className="test-shell empty-run"><p role="status">{t.opening}</p><Link className="primary" href="/report">{t.seeResults}</Link></main>;
  const q=question!,timed=run.mode==='time-attack',choice=run.answers[q.id]?.optionId,selected=timed?draft:choice;
  const selectionRequired=selectionWarning?.questionId===q.id&&!selected;
+ const showHint=Boolean(selected)||selectionRequired;
  const correct=q.options.find(o=>o.id===q.correctOptionId)!;
  const remaining=run.deadlineAt===null?null:Math.max(0,Math.min(TIME_LIMIT_MS,run.deadlineAt-now)),answered=Object.keys(run.answers).length;
  function pick(id:string){
@@ -69,11 +70,11 @@ function LevelTestRun(){
     const checked=!timed&&Boolean(choice)&&option.id===q.correctOptionId;
     return <button key={q.id+option.id} className={`option ${selected===option.id?'chosen':''} ${checked?'sample-correct':''} ${!timed&&choice===option.id&&choice!==q.correctOptionId?'is-wrong':''}`} aria-pressed={selected===option.id} onClick={()=>pick(option.id)}>{!timed&&choice===q.correctOptionId&&option.id===choice&&<AnswerConfetti key={q.id}/>}<span className="option-id">{option.id}</span><span>{option.text}</span><span className="option-state">{checked?<SuccessTick label={t.correct} animate={choice===q.correctOptionId}/>:timed?(selected===option.id?<span className="selection-label">{lang==='ko'?'선택':'Selected'}</span>:null):<span aria-hidden="true">{selected===option.id?'×':'→'}</span>}</span></button>;
    })}</div></fieldset>
-   <p key={selectionWarning?.attempt??0} id="quiz-selection-hint" className={`test-hint${selectionRequired?' selection-required-message':''}`} role={selectionRequired?'alert':'status'} aria-atomic="true">{timed?(draft?t.selectedHint:t.draftHint):choice?(choice===q.correctOptionId?`${t.correct}.`:lang==='ko'?`정답은 ${correct.id} · ${correct.text}예요.`:`${t.incorrect}. The answer is ${correct.id} · ${correct.text}.`):t.pickHint}</p>
+   {showHint&&<p key={selectionWarning?.attempt??0} id="quiz-selection-hint" className={`test-hint${selectionRequired?' selection-required-message':''}`} role={selectionRequired?'alert':'status'} aria-atomic="true">{timed?(draft?t.selectedHint:t.draftHint):choice?(choice===q.correctOptionId?`${t.correct}.`:lang==='ko'?`정답은 ${correct.id} · ${correct.text}예요.`:`${t.incorrect}. The answer is ${correct.id} · ${correct.text}.`):t.pickHint}</p>}
   </section>
   {!timed&&<div className="explanation-control"><button className="secondary" disabled={!choice} aria-expanded={expanded} aria-controls="question-explanation" onClick={()=>setExpanded(value=>!value)}>{expanded?t.hideExplanation:t.viewExplanation} <span aria-hidden="true">{expanded?'−':'+'}</span></button></div>}
   {!timed&&<section id="question-explanation" className="inline-explanation" hidden={!expanded}><h2>{t.explanationTitle}</h2><p lang={lang}>{q.explanation}</p></section>}
-  <div className="test-navigation"><button className="primary" data-requires-selection={!selected} aria-describedby="quiz-selection-hint" onClick={next}>{timed?(last?t.submitFinish:t.submitNext):(last?t.finish:t.next)} <Icon name="arrow"/></button></div>
+  <div className="test-navigation"><button className="primary" data-requires-selection={!selected} aria-describedby={showHint?'quiz-selection-hint':undefined} onClick={next}>{timed?(last?t.submitFinish:t.submitNext):(last?t.finish:t.next)} <Icon name="arrow"/></button></div>
   <p className="test-visit-note">{t.refresh}</p>
  </main>;
 }

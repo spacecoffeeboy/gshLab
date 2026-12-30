@@ -29,6 +29,7 @@ try{
   await start.click();await page.waitForURL('**/test');await page.locator('.option').first().waitFor();
   const action=page.locator('.test-navigation .primary'),hint=page.locator('#quiz-selection-hint'),question=page.locator('.test-question');
   const id=await question.getAttribute('data-question-id');
+  assert.equal(await hint.count(),0,'No initial answer-selection instruction in either mode');assert.equal(await action.getAttribute('aria-describedby'),null);
   await warning(page,action,hint);assert.equal(await question.getAttribute('data-question-id'),id,'Invalid action keeps the current question');
   assert.equal(await page.locator('.test-progress').getAttribute('aria-valuenow'),'0');assert.equal(await page.locator('.sample-correct,.is-wrong').count(),0,'Invalid action never grades');
   if(width===375&&lang==='en')await page.screenshot({path:`test-results/selection-feedback/quiz-${mode}.png`,fullPage:true});
@@ -37,7 +38,7 @@ try{
   assert.equal(await page.locator('.test-progress').getAttribute('aria-valuenow'),mode==='standard'?'1':'0');
   if(mode==='time-attack')assert.equal(await page.locator('.sample-correct,.is-wrong').count(),0,'Timed draft stays ungraded');
   await action.click();await page.waitForFunction(old=>document.querySelector('.test-question')?.dataset.questionId!==old,id);
-  assert.equal(await page.locator('.selection-required-message').count(),0,'Warning does not leak to next question');assert.equal(await page.locator('.test-progress').getAttribute('aria-valuenow'),'1');
+  assert.equal(await page.locator('.selection-required-message').count(),0,'Warning does not leak to next question');assert.equal(await hint.count(),0,'Next unanswered question also starts without an instruction');assert.equal(await action.getAttribute('aria-describedby'),null);assert.equal(await page.locator('.test-progress').getAttribute('aria-valuenow'),'1');
   await page.close();
  }
  const page=await browser.newPage({viewport:{width:375,height:900}});page.on('pageerror',e=>errors.push(e.message));await page.goto(base+'/start');await page.waitForLoadState('networkidle');
