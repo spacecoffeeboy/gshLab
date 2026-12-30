@@ -23,7 +23,7 @@ try{
   const page=await browser.newPage({viewport:{width,height:900}});page.on('pageerror',e=>errors.push(e.message));await recordMotion(page);
   await page.goto(base+'/start');await page.waitForLoadState('networkidle');if(lang==='ko')await page.getByRole('button',{name:'한국어',exact:true}).click();
   const start=page.getByRole('button',{name:lang==='en'?'Start Quiz':'퀴즈 시작',exact:true}),levelHint=page.locator('#level-selection-status');
-  assert.equal(await levelHint.getAttribute('role'),'status');await warning(page,start,levelHint);assert.equal(new URL(page.url()).pathname,'/start');
+  assert.equal(await levelHint.count(),0,'No unsolicited selection instruction before an attempt');assert.equal(await start.getAttribute('aria-describedby'),null);await warning(page,start,levelHint);assert.equal(new URL(page.url()).pathname,'/start');
   await page.getByRole('button',{name:lang==='en'?/Advanced/:/고급/}).click();assert.equal(await levelHint.getAttribute('role'),'status');assert.equal(await page.locator('.selection-required-message').count(),0);
   if(mode==='time-attack')await page.getByRole('button',{name:lang==='en'?/Time Attack/:/시간 제한 도전/}).click();
   await start.click();await page.waitForURL('**/test');await page.locator('.option').first().waitFor();

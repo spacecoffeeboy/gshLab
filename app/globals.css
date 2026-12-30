@@ -1554,10 +1554,11 @@ body:has(.bridge-shell,.level-test-shell) button:not(:disabled):is(:active,[data
 .primary[data-requires-selection=true]:not(:disabled){background:var(--disabled-surface);color:var(--disabled-text)}
 .bridge-start .selection-required-message,.test-hint.selection-required-message{color:var(--validation)}
 
-/* Quiz return control and attempt settings each own a row. */
+/* Quiz return sits near the BI; attempt settings label the question below progress. */
+.level-test-shell{padding-top:var(--space-2)}
 .quiz-topline{margin-bottom:8px}
-.quiz-topline .quiz-back{width:48px;height:48px;justify-content:center;padding:0;text-decoration:none;border-radius:8px}
-.quiz-configuration{margin:0 0 16px;color:var(--muted-foreground);font-size:14px;line-height:20px}
+.quiz-topline .quiz-back{width:48px;height:48px;justify-content:center;padding:0;margin-inline-start:calc(-1 * var(--space-3));text-decoration:none;border-radius:8px}
+.quiz-configuration{margin:0 0 var(--space-2);color:var(--muted-foreground);font-size:14px;line-height:20px}
 @media(max-width:1199px){
  .quiz-topline:not([data-ios=true]){display:contents}
  .quiz-topline:not([data-ios=true]) .quiz-back{display:none}
