@@ -1551,7 +1551,7 @@ body:has(.bridge-shell,.level-test-shell) button:not(:disabled):is(:active,[data
 }
 
 /* Selection-required actions remain clickable for guidance, while their handlers block progress. */
-.primary[data-requires-selection=true]:not(:disabled){background:var(--disabled-surface);color:var(--disabled-text)}
+.primary[data-requires-selection=true]:not(:disabled),.secondary[data-requires-selection=true]:not(:disabled){background:var(--disabled-surface);color:var(--disabled-text)}
 .bridge-start .selection-required-message,.test-hint.selection-required-message{color:var(--validation)}
 
 /* Quiz return sits near the BI; attempt settings label the question below progress. */

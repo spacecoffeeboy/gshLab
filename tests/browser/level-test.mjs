@@ -30,7 +30,7 @@ async function complete(page,label,total,width,language='en'){
  const w=words[language];await begin(page,label,'standard',language);const seen=new Set();let expected=0;
  for(let i=0;i<total;i++){
   const q=await current(page,language);assert.ok(!seen.has(q.id));seen.add(q.id);assert.equal(q.level,{Beginner:'beginner',Intermediate:'intermediate',Advanced:'advanced'}[label]);
-  assert.equal(await page.getByRole('button',{name:w.view,exact:true}).isDisabled(),true);
+  assert.equal(await page.getByRole('button',{name:w.view,exact:true}).getAttribute('data-requires-selection'),'true');
   const option=i===0?q.options.find(o=>o.id!==q.correctOptionId):q.options.find(o=>o.id===q.correctOptionId);if(option.id===q.correctOptionId)expected++;
   await page.getByRole('button',{name:new RegExp('^'+option.id+' ')}).click();assert.equal(await page.locator('.success-tick').count(),1);
   assert.equal(await page.getByRole('button',{name:new RegExp('^'+option.id+' ')}).isDisabled(),true,'Standard answers lock immediately');
