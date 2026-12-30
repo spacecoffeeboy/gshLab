@@ -78,7 +78,7 @@ function LevelTestRun(){
    {showHint&&<p key={selectionWarning?.attempt??0} id="quiz-selection-hint" className={`test-hint${selectionRequired?' selection-required-message':''}`} role={selectionRequired?'alert':'status'} aria-atomic="true">{timed?t.draftHint:choice?(choice===q.correctOptionId?`${t.correct}.`:lang==='ko'?`정답은 ${correct.id} · ${correct.text}예요.`:`${t.incorrect}. The answer is ${correct.id} · ${correct.text}.`):t.pickHint}</p>}
   </section>
   {!timed&&<div className="explanation-control"><button className="secondary" data-requires-selection={!choice} aria-describedby={showHint?'quiz-selection-hint':undefined} aria-expanded={expanded} aria-controls="question-explanation" onClick={toggleExplanation}>{expanded?t.hideExplanation:t.viewExplanation} <span aria-hidden="true">{expanded?'−':'+'}</span></button></div>}
-  {!timed&&<section id="question-explanation" className="inline-explanation" hidden={!expanded}><h2>{t.explanationTitle}</h2><p lang={lang}>{q.explanation}</p></section>}
+  {!timed&&<section id="question-explanation" className="inline-explanation" aria-label={lang==='ko'?'해설':'Explanation'} hidden={!expanded}><p lang={lang}>{q.explanation}</p></section>}
   <div className="test-navigation"><button className="primary" data-requires-selection={!selected} aria-describedby={showHint?'quiz-selection-hint':undefined} onClick={next}>{timed?(last?t.submitFinish:t.submitNext):(last?t.finish:t.next)} <Icon name="arrow"/></button></div>
   <p className="test-visit-note">{t.refresh}</p>
  </main>;
